@@ -1,0 +1,38 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>GigaChat · Проверка</title><style>body{background:#102036;color:#eef6ff;font:17px/1.6 system-ui;margin:6vw;max-width:780px}pre{white-space:pre-wrap;background:#192f4a;padding:20px}button{padding:10px}</style><h1>Проверка GigaChat</h1><p>Проверяем соединение и доступ к ответам API без настоящего ключа. Ожидаемые ошибки HTTP 400, 401 и 403 означают, что браузер прочитал ответ.</p><pre id="giga-check-output">Выполняется проверка…</pre><button onclick="location.reload()">Повторить</button><script>if(location.origin!=='https://againstallodds-nt.github.io') document.getElementById('giga-check-output').textContent='Разместите файл на GitHub Pages рядом с Review Manager. Локальный запуск не проверяет ваш домен.';</script><script>(async () => {
+  const origin = location.origin;
+  if (origin !== 'https://againstallodds-nt.github.io') {
+    console.warn('Откройте Review Manager на GitHub Pages. Текущий источник', origin);
+    return;
+  }
+  const lines = ['Firefox · ' + origin];
+  const print = line => { lines.push(line); console.log(line); };
+  async function check(url, init) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      return await fetch(url, {credentials:'omit', cache:'no-store', referrerPolicy:'no-referrer',
+        redirect:'error', signal:controller.signal, ...init});
+    } catch (e) {
+      return e.name === 'AbortError' ? 'тайм-аут' : 'ошибка сети или политики браузера';
+    } finally { clearTimeout(timer); }
+  }
+  const oauth = 'https://ngw.devices.sberbank.ru:9443/api/v2/oauth';
+  const api = 'https://api.giga.chat/v1/';
+  for (const [name,url] of [['OAuth',oauth],['API',api+'models']]) {
+    const r = await check(url,{mode:'no-cors',redirect:'manual'});
+    print(name+' · HTTPS · '+(typeof r==='string'?r:'соединение установлено'));
+  }
+  for (const [name,url,init] of [
+    ['OAuth',oauth,{method:'POST', headers:{Authorization:'Basic INVALID',RqUID:crypto.randomUUID(),
+      'Content-Type':'application/x-www-form-urlencoded'},body:'scope=GIGACHAT_API_PERS'}],
+    ['Модели',api+'models',{headers:{Authorization:'Bearer INVALID'}}],
+    ['Генерация',api+'chat/completions',{method:'POST',headers:{Authorization:'Bearer INVALID',
+      'Content-Type':'application/json'},body:'{}'}]
+  ]) {
+    const r = await check(url,{mode:'cors',...init});
+    print(name+' · CORS · '+(typeof r==='string'?r:'браузер прочитал HTTP '+r.status));
+  }
+  console.log(lines.join('\n'));
+  if (document.getElementById('giga-check-output')) document.getElementById('giga-check-output').textContent=lines.join('\n');
+})();
+</script></html>
