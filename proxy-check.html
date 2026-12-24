@@ -1,0 +1,45 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>GigaChat · Проверка прокси</title>
+<style>
+*{box-sizing:border-box}body{max-width:920px;margin:6vh auto;padding:16px;background:#0d1626;color:#e4ecfc;font:16px/1.5 system-ui}h1{font-size:24px}p,small{color:#b4c6de}button,select{font:inherit;background:#182841;border:1px solid #425a78;color:white;border-radius:8px;padding:10px;margin:4px 4px 4px 0}button{background:#2158c3;cursor:pointer}button:disabled{opacity:.55}article{padding:14px;background:#162238;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}pre{white-space:pre-wrap;color:#accffc;font-size:14px}b{color:#8edcca}</style>
+<h1>GigaChat · Проверка публичного прокси</h1>
+<p id="origin"></p>
+<p>Три запроса с фиктивными заголовками. Ключи и данные Review Manager не читаются. Выбранный сервис увидит IP, домен и тестовые запросы.</p>
+<select aria-label="Сервис" id="choice"><option>CORS.lol</option><option>CorsProxy.io</option><option>Corsfix</option></select>
+<button id="go">Проверить</button>
+<section id="out" aria-live="polite"></section>
+<small>HTTP 401 или 403 может вернуть сам посредник. Даже ответ Сбера не доказывает проверку TLS и поддержку настоящих ключей. Если видна ошибка сети, откройте F12 → Консоль. На некоторых тарифах требуется регистрация домена или ключ самого прокси.</small>
+<script>
+const $=id=>document.getElementById(id);
+$('origin').textContent=location.origin;
+if(location.protocol!=='https:'){$('origin').textContent='Разместите файл на GitHub Pages рядом с index.html и откройте по HTTPS.';$('go').disabled=true}
+const routes=[url=>'https://api.cors.lol/?url='+encodeURIComponent(url),url=>'https://corsproxy.io/?url='+encodeURIComponent(url),url=>'https://proxy.corsfix.com/?'+url];
+const targets=[
+ ['OAuth · POST · 9443','https://ngw.devices.sberbank.ru:9443/api/v2/oauth','Basic INVALID','scope=GIGACHAT_API_PERS'],
+ ['Модели · GET · 443','https://api.giga.chat/v1/models','Bearer INVALID'],
+ ['Генерация · POST · 443','https://api.giga.chat/v1/chat/completions','Bearer INVALID','{}']
+];
+async function run(){
+ const route=routes[$('choice').selectedIndex];
+ $('out').replaceChildren();$('choice').disabled=$('go').disabled=true;
+ try{
+ for(const [name,url,authorization,body] of targets){
+ const row=document.createElement('article'),title=document.createElement('b'),info=document.createElement('pre');
+ row.append(title,info);$('out').append(row);title.textContent=name;info.textContent='Запрос…';
+ const headers={Authorization:authorization,Accept:'application/json'};
+ if(body==='{}')headers['Content-Type']='application/json';
+ else if(body){headers.RqUID=crypto.randomUUID();headers['Content-Type']='application/x-www-form-urlencoded'}
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
+ try{
+ const r=await fetch(route(url),{method:body?'POST':'GET',headers,body,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal});
+ const t=(await r.text()).slice(0,480).replace(/\s+/g,' ');
+ const comment=/certificate|self.signed|unknown authority|unable to verify/i.test(t)?'В ответе упомянута ошибка сертификата':/api.key|subscription|domain not|trial|upgrade|plan required/i.test(t)?'Проверьте условия прокси': 'Источник ответа нужно проверить';
+ info.textContent='HTTP '+r.status+' · '+comment+'\n'+t;
+ }catch(e){info.textContent=e.name==='AbortError'?'Тайм-аут 15 с':'Браузер не получил доступ к ответу. Возможны CORS, сеть или перенаправление.'}
+ finally{clearTimeout(timer)}
+ }
+ }finally{$('choice').disabled=$('go').disabled=false}
+}
+$('go').onclick=run;
+</script></html>
