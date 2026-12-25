@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ozon Reviews AI Manager v.0.40 Direct</title>
+    <title>Ozon Reviews AI Manager v.0.40</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web@latest"></script>
@@ -426,7 +426,7 @@ body.dark #ratingTrigger.open{border-color:var(--ozon-amber)!important}
 <header class="rm-head">
 <div>
 <h1 class="brand-title text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 flex items-center">
-<i class="ph ph-chat-circle-text mr-2"></i>Ozon Reviews AI Manager v.0.40 Direct
+<i class="ph ph-chat-circle-text mr-2"></i>Ozon Reviews AI Manager v.0.40
 </h1>
 <p class="text-slate-400 text-sm mt-1">Управление отзывами и вопросами с AI-генерацией ответов</p>
 </div>
@@ -764,7 +764,7 @@ body.dark #ratingTrigger.open{border-color:var(--ozon-amber)!important}
 <h3 class="font-semibold mb-4 text-lg flex items-center justify-between">
 <span class="flex items-center"><i class="ph ph-sparkle mr-2 text-purple-400"></i> Google Gemini API</span>
 <label class="flex items-center gap-2 text-xs font-normal cursor-pointer" title="Активный провайдер AI-генерации. Одновременно может быть выбран только один.">
-<input type="checkbox" id="providerCheckGemini" class="checkbox-custom" onchange="setAIProvider('gemini')">
+<input type="checkbox" id="providerCheckGemini" checked class="checkbox-custom" onchange="setAIProvider('gemini')">
 <span>Использовать</span>
 </label>
 </h3>
@@ -817,8 +817,8 @@ body.dark #ratingTrigger.open{border-color:var(--ozon-amber)!important}
 </div>
 
 <div class="glass rounded-xl p-5" id="gigachatProviderCard">
-<h3 class="font-semibold mb-4 text-lg flex items-center justify-between">
-<span class="flex items-center"><i class="ph ph-sparkle mr-2 text-blue-400"></i> Sber GigaChat API</span>
+<h3 class="font-semibold mb-4 text-lg flex items-center justify-between flex-wrap gap-2">
+<span class="flex items-center"><i class="ph ph-sparkle mr-2 text-blue-400"></i><span>Sber GigaChat API <span class="text-xs font-normal text-slate-500">(beta - требуется одобренный Сбером CORS-proxy)</span></span></span>
 <label class="flex items-center gap-2 text-xs font-normal cursor-pointer" title="Активный провайдер AI-генерации. Одновременно может быть выбран только один.">
 <input type="checkbox" id="providerCheckGigachat" class="checkbox-custom" onchange="setAIProvider('gigachat')">
 <span>Использовать</span>
@@ -1115,7 +1115,7 @@ if (e.key === 'ArrowRight') showReviewPhoto(1);
 }
 });
 
-addLog('info', 'Приложение запущено', { version: 'v.0.40 Direct' });
+addLog('info', 'Приложение запущено', { version: 'v.0.40' });
 });
 
 function resetDailyCounter() {
@@ -1159,7 +1159,7 @@ document.getElementById('maxPages').value = localStorage.getItem('max_pages') ||
 
 
 document.getElementById('gigachatModel').value = localStorage.getItem('gigachat_model') || 'GigaChat-2';
-setAIProvider(localStorage.getItem('ai_provider') || 'gigachat', false);
+setAIProvider(localStorage.getItem('ai_provider') === 'gigachat' ? 'gigachat' : 'gemini', false);
 const savedSlowMode = localStorage.getItem('slow_mode');
 state.slowMode = savedSlowMode !== 'false';
 document.getElementById('slowModeToggle').checked = state.slowMode;
