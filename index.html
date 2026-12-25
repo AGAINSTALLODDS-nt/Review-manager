@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ozon Reviews AI Manager v.0.35</title>
+    <title>Ozon Reviews AI Manager v.0.37</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web@latest"></script>
@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/index.min.css">
     <style>
         :root {
+            --filter-bg:#f8fafc;
             --ozon-blue: #005bff;
             --ozon-blue-dark: #0046cc;
             --ozon-blue-light: #eaf1ff;
@@ -29,6 +30,7 @@
         }
         /* Dark theme: same custom properties re-pointed to dark values, toggled via body.dark */
         body.dark {
+            --filter-bg:#151b28;
             --ozon-blue: #3b82f6;
             --ozon-blue-dark: #2563eb;
             --ozon-blue-light: rgba(59, 130, 246, 0.16);
@@ -52,9 +54,9 @@
         body.dark tr:hover td { background: rgba(255, 255, 255, 0.03); }
         body.dark .loading-overlay { background: rgba(15, 20, 32, 0.85); }
         body.dark .modal-overlay { background: rgba(0, 0, 0, 0.6); }
-        body.dark select, body.dark input[type=text], body.dark input[type=password],
+        body.dark #ratingTrigger, body.dark input[type=search], body.dark select, body.dark input[type=text], body.dark input[type=password],
         body.dark input[type=number], body.dark textarea:not(.response-input) {
-            background: #151b28 !important; border-color: #2a3346 !important; color: var(--ozon-text);
+            background: var(--filter-bg) !important; border-color: var(--ozon-border) !important; color: var(--ozon-text);
         }
         body.dark .text-slate-400, body.dark .text-slate-500 { color: #8b95a8 !important; }
         body.dark .text-slate-700, body.dark .text-slate-800 { color: #e7ebf3 !important; }
@@ -217,7 +219,7 @@
         .provider-inactive { opacity: 0.55; }
         .provider-inactive input:not(#providerCheckGemini):not(#providerCheckGigachat),
         .provider-inactive select, .provider-inactive textarea, .provider-inactive button { pointer-events: none; }
-/* Review Manager 0.35 */
+/* Review Manager 0.37 */
 .hidden{display:none!important}
 .rm{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:clamp(12px,1.35vw,26px) clamp(12px,2.1vw,40px) 12px}
 .rm-head,.rm-tabs,.rm-foot,.tools,.filters,.filters>div,.empty-prompt,.more{display:flex;align-items:center}
@@ -232,7 +234,7 @@
 .filters{gap:9px 14px;flex-wrap:wrap;max-width:100%;font-size:13px}
 .filters>div{gap:7px;min-width:0}
 .filters label,#statsDisplay,.empty-prompt{color:var(--ozon-text-muted);font-size:13px}
-.filters input,.filters select,#ratingTrigger{font-size:13px;line-height:1.35;height:31px;border:1px solid var(--ozon-border);border-radius:5px;background:#f8fafc;padding:4px 7px;min-width:0;width:auto;color:var(--ozon-text)}
+.filters input,.filters select,#ratingTrigger{font-size:13px;line-height:1.35;height:31px;border:1px solid var(--ozon-border);border-radius:5px;background:var(--filter-bg);padding:4px 7px;min-width:0;width:auto;color:var(--ozon-text)}
 .filters input:focus,.filters select:focus,.rm button:focus-visible{outline:2px solid var(--ozon-blue);outline-offset:1px}
 #searchQuestionSku{width:clamp(235px,15vw,300px)}
 #searchSku{width:106px}
@@ -326,7 +328,7 @@
 .tools .btn{min-height:35px}
 }
 @media(max-width:680px){
-.rm-head>div:last-child{width:100%}
+.rm-head>div[title="Навигация"]{width:100%}
 .rm-head .btn{flex:1}
 .rm-tabs .tab-btn{flex:1;justify-content:center}
 .tools>div:last-child{flex-wrap:nowrap}
@@ -379,6 +381,35 @@
 .rm .more button{font-size:12px;padding:6px 9px}
 .rm .more button i{display:none}
 }
+body.dark #searchQuestionSku{color-scheme:dark}
+body.dark #searchQuestionSku::placeholder{color:var(--ozon-text-muted);opacity:1}
+body.dark #ratingTrigger.open{border-color:var(--ozon-amber)!important}
+
+.rm-head{margin-bottom:14px}
+.rm-head #progressContainer,.rm-head #aiStatusBar{
+ flex:1 1 270px;min-width:0;margin:0;padding:9px 13px;overflow-wrap:anywhere
+}
+.rm-head #aiStatusBar>div:first-child{gap:8px;flex-wrap:wrap}
+.rm-head #aiStatusBar button{white-space:nowrap}
+.rm-foot{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);gap:8px}
+.rm-foot>button{grid-column:1;grid-row:1;justify-self:start}
+.rm-foot #exchange{grid-column:3;grid-row:1;justify-self:end}
+.rm-foot .more{grid-column:2;grid-row:1;justify-self:center;max-width:420px}
+.rm-foot .more button{margin:0;white-space:nowrap}
+#tabReviews.hidden ~ .rm-foot .moreReviews,#tabQuestions.hidden ~ .rm-foot .moreQuestions{display:none}
+@media(min-width:861px) and (max-width:1150px){
+ .rm-foot .btn{font-size:13px;padding:7px 9px}
+ .rm-foot .more button{font-size:13px;padding:7px 9px}
+ .rm-foot select{padding:0 3px;font-size:13px}
+ .rm-foot #exchange i{display:none}
+}
+@media(max-width:860px){
+ .rm-foot{grid-template-columns:auto minmax(0,1fr)}
+ .rm-foot .more{grid-column:1/-1;grid-row:1}
+ .rm-foot>button{grid-row:2}
+ .rm-foot #exchange{grid-column:2;grid-row:2}
+ .rm-head #progressContainer,.rm-head #aiStatusBar{flex-basis:100%}
+}
     </style>
 </head>
 <body class="min-h-screen">
@@ -387,7 +418,7 @@
 <header class="rm-head">
 <div>
 <h1 class="brand-title text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 flex items-center">
-<i class="ph ph-chat-circle-text mr-2"></i>Ozon Reviews AI Manager v.0.35
+<i class="ph ph-chat-circle-text mr-2"></i>Ozon Reviews AI Manager v.0.37
 </h1>
 <p class="text-slate-400 text-sm mt-1">Управление отзывами и вопросами с AI-генерацией ответов</p>
 </div>
@@ -399,10 +430,6 @@
 <i class="ph ph-files mr-2"></i> Шаблоны
 </button>
 </div>
-</header>
-
-<div id="toastContainer"></div>
-
 <div id="progressContainer" class="hidden glass rounded-lg p-3 mb-4">
 <div class="flex justify-between text-xs mb-1">
 <span id="progressText" class="font-medium">Загрузка...</span>
@@ -424,6 +451,10 @@
 <p class="text-xs text-slate-500 mt-1" id="aiStatusDetail">Можно продолжать работу — таблица и отправка ответов доступны.</p>
 </div>
 
+
+</header>
+
+<div id="toastContainer"></div>
 
 <nav class="rm-tabs" aria-label="Разделы"><button class="tab-btn active" onclick="switchTab('reviews')" id="tabBtnReviews"><i class="ph ph-star"></i> Отзывы</button>
 <button class="tab-btn" onclick="switchTab('questions')" id="tabBtnQuestions"><i class="ph ph-question"></i> Вопросы</button>
@@ -591,11 +622,6 @@
 </table>
 </div>
 </div>
-<div class="more">
-<button onclick="fetchReviews(true)" id="btnLoadMore" class="btn btn-primary text-white" disabled>
-<i class="ph ph-arrow-down mr-2"></i>Загрузить ещё</button>
-<div class="hidden" id="reloadReviews"></div>
-</div>
 </div>
 <!-- TAB QUESTIONS -->
 <div id="tabQuestions" class="hidden workspace">
@@ -649,15 +675,20 @@
 </table>
 </div>
 </div>
-<div class="more"><span id="questionPageHint" role="status" class="hidden text-center text-xs text-slate-500"></span>
-<button onclick="fetchQuestions(true)" id="btnLoadMoreQuestions" class="btn btn-primary text-white" disabled>
-<i class="ph ph-arrow-down mr-2"></i>Загрузить ещё</button>
-<div class="hidden" id="reloadQuestions"></div>
-</div>
 </div>
 <footer class="rm-foot"><button onclick="toggleTheme()" class="btn px-4 py-2 glass rounded-lg text-sm flex items-center hover:bg-slate-100 transition" title="Переключить тему">
 <i class="ph ph-moon mr-2" id="themeToggleIcon"></i> <span id="themeToggleLabel">Тёмная тема</span>
 </button>
+<div class="more moreReviews">
+<button onclick="fetchReviews(true)" id="btnLoadMore" class="btn btn-primary text-white" disabled>
+<i class="ph ph-arrow-down mr-2"></i>Загрузить ещё</button>
+<div class="hidden" id="reloadReviews"></div>
+</div>
+<div class="more moreQuestions"><span id="questionPageHint" role="status" class="hidden text-center text-xs text-slate-500"></span>
+<button onclick="fetchQuestions(true)" id="btnLoadMoreQuestions" class="btn btn-primary text-white" disabled>
+<i class="ph ph-arrow-down mr-2"></i>Загрузить ещё</button>
+<div class="hidden" id="reloadQuestions"></div>
+</div>
 <div id="exchange" class="flex gap-2 items-center" title="Импорт / экспорт данных">
 <div class="group-btn">
 <select id="exportFormat" aria-label="Формат экспорта" class="format-select">
@@ -687,12 +718,14 @@
 <div id="tabTemplates" class="hidden fade-in">
 <div class="glass rounded-lg p-5 mb-4">
 <h3 class="font-semibold text-lg mb-3 flex items-center"><i class="ph ph-files mr-2"></i>Шаблоны ответов</h3>
-<p class="text-xs text-slate-400 mb-4">Создавайте шаблоны ответов для быстрого использования.</p>
+<p class="text-xs text-slate-400 mb-4">Для обмена используйте файл .xlsx со столбцами «Название» и «Текст». При загрузке существующие шаблоны сохраняются, точные дубли пропускаются.</p>
 <div class="flex gap-2 mb-4 flex-wrap">
 <button onclick="showCreateTemplateModal()" class="btn btn-purple px-4 py-2 rounded-lg text-white text-sm flex items-center">
 <i class="ph ph-plus mr-2"></i> Создать новый шаблон
 </button>
-<!-- Removed "Save current as template" button as requested -->
+<button type="button" class="btn btn-success px-4 py-2 rounded-lg text-white text-sm flex items-center" onclick="exportTemplatesExcel()"><i class="ph ph-download-simple mr-2"></i>Выгрузить в Excel</button>
+<button type="button" class="btn glass px-4 py-2 rounded-lg text-sm flex items-center" onclick="document.getElementById('templateWorkbook').click()"><i class="ph ph-upload-simple mr-2"></i>Загрузить из Excel</button>
+<input class="hidden" type="file" id="templateWorkbook" accept=".xlsx" onchange="importTemplatesExcel(this)">
 </div>
 <div id="templatesList">
 <div class="text-center text-slate-500 py-8">Нет сохранённых шаблонов</div>
@@ -1042,7 +1075,7 @@ if (e.key === 'ArrowRight') showReviewPhoto(1);
 }
 });
 
-addLog('info', 'Приложение запущено', { version: 'v.0.35 - Remove Cloudflare Worker guidance, add Client ID/Secret to auth-key encoder' });
+addLog('info', 'Приложение запущено', { version: 'v.0.37 - Remove Cloudflare Worker guidance, add Client ID/Secret to auth-key encoder' });
 });
 
 function resetDailyCounter() {
@@ -1390,6 +1423,57 @@ const selected = [...state.selectedRatings].map(Number).sort((a, b) => b - a);
 triggerText.textContent = selected.join(', ');
 }
 updateRatingOptions();
+}
+
+function exportTemplatesExcel() {
+    try {
+        requireXLSX();
+        const rows = [['Название','Текст'], ...state.templates.map(t => [String(t.name),String(t.text)])];
+        const ws = XLSX.utils.aoa_to_sheet(rows);
+        ws['!cols'] = [{wch:36},{wch:95}];
+        const book = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(book,ws,'Шаблоны');
+        XLSX.writeFile(book,'Ozon-templates.xlsx');
+    } catch (e) { showToast(e.message,'error'); }
+}
+
+async function importTemplatesExcel(input) {
+    const file = input.files[0];
+    if (!file) return;
+    input.value = '';
+    try {
+        requireXLSX();
+        const book = XLSX.read(await file.arrayBuffer(),{type:'array',sheets:0,cellHTML:false});
+        const ws = book.Sheets[book.SheetNames[0]];
+        if (!ws) throw Error('Нет листа с шаблонами');
+        const [header=[], ...rows] = XLSX.utils.sheet_to_json(ws,{header:1,blankrows:true,defval:'',range:0});
+        const names = header.map(v=>String(v).trim().toLowerCase());
+        const a = names.indexOf('название'), b = names.indexOf('текст');
+        if (a<0 || b<0) throw Error('В первой строке нужны столбцы «Название» и «Текст».');
+        const clean = v => String(v).replace(/\r\n?/g,'\n').trim();
+        const key = t => JSON.stringify([clean(t.name),clean(t.text)]);
+        const seen = new Set(state.templates.map(key));
+        const add = [];
+        let skipped = 0;
+        rows.forEach((row,i)=>{
+            const name = clean(row[a] ?? ''), text = clean(row[b] ?? '');
+            if (!name && !text && !row.some(v=>v!=='')) return;
+            if ([a,b].some(c=>ws[XLSX.utils.encode_cell({r:i+1,c})]?.f))
+                throw Error('Строка '+(i+2)+' содержит формулу. Вставьте значения.');
+            if (!name || !text) throw Error('Строка '+(i+2)+' — заполните название и текст.');
+            const t = {name,text};
+            if (seen.has(key(t))) { skipped++; return; }
+            seen.add(key(t));
+            t.id = 'tmpl_'+crypto.getRandomValues(new Uint32Array(4)).join('_');
+            add.push(t);
+        });
+        if (!add.length) return showToast(skipped?'Все шаблоны уже есть':'Нет строк для импорта','info');
+        const before = state.templates;
+        state.templates = before.concat(add);
+        try { saveTemplatesToStorage(); } catch (e) { state.templates = before; throw e; }
+        renderTemplatesList();
+        showToast('Добавлено шаблонов: '+add.length+' · Пропущено дублей: '+skipped,'success');
+    } catch (e) { showToast('Импорт шаблонов: '+e.message,'error'); }
 }
 
 function loadTemplates() {
