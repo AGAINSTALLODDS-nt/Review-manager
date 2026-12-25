@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ozon Reviews AI Manager v.0.39</title>
+    <title>Ozon Reviews AI Manager v.0.40</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web@latest"></script>
@@ -219,7 +219,7 @@
         .provider-inactive { opacity: 0.55; }
         .provider-inactive input:not(#providerCheckGemini):not(#providerCheckGigachat),
         .provider-inactive select, .provider-inactive textarea, .provider-inactive button { pointer-events: none; }
-/* Review Manager 0.39 */
+/* Review Manager 0.40 */
 .hidden{display:none!important}
 .rm{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:clamp(12px,1.35vw,26px) clamp(12px,2.1vw,40px) 12px}
 .rm-head,.rm-tabs,.rm-foot,.tools,.filters,.filters>div,.empty-prompt,.more{display:flex;align-items:center}
@@ -412,6 +412,12 @@ body.dark #ratingTrigger.open{border-color:var(--ozon-amber)!important}
 }
         .product-name a { color:inherit; text-decoration:underline; text-decoration-color:var(--ozon-border); text-underline-offset:3px; }
         .product-name a:hover, .product-name a:focus-visible { color:var(--ozon-blue); text-decoration-color:currentColor; }
+ .generation-options{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 14px;font-size:13px}
+ .generation-options label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .generation-options input{width:86px;padding:6px 8px;border:1px solid var(--ozon-border);border-radius:6px;background:var(--filter-bg);color:var(--ozon-text)}
+ .generation-options input:focus{outline:2px solid var(--ozon-blue)}
+ body.dark .generation-options input{color-scheme:dark}
+ .generation-options small{width:100%;color:var(--ozon-text-muted);font-size:12px}
     </style>
 </head>
 <body class="min-h-screen">
@@ -420,7 +426,7 @@ body.dark #ratingTrigger.open{border-color:var(--ozon-amber)!important}
 <header class="rm-head">
 <div>
 <h1 class="brand-title text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 flex items-center">
-<i class="ph ph-chat-circle-text mr-2"></i>Ozon Reviews AI Manager v.0.39
+<i class="ph ph-chat-circle-text mr-2"></i>Ozon Reviews AI Manager v.0.40
 </h1>
 <p class="text-slate-400 text-sm mt-1">Управление отзывами и вопросами с AI-генерацией ответов</p>
 </div>
@@ -762,6 +768,11 @@ body.dark #ratingTrigger.open{border-color:var(--ozon-amber)!important}
 <span>Использовать</span>
 </label>
 </h3>
+<div class="generation-options">
+<label>Лимит токенов ответа <input type="number" id="geminiMaxTokens" min="10" max="2048" step="1"></label>
+<label>Креативность (Temperature) <input type="number" id="geminiTemperature" min="0" max="2" step="0.01"></label>
+<small>Лимит от 10 до 2048 токенов. Температура от 0 до 2. Чем ниже значение, тем меньше вариативность.</small>
+</div>
 <div class="mb-3 text-sm">
 <label class="flex items-center gap-2"><input type="checkbox" checked class="checkbox-custom" id="geminiDescriptions" onchange="document.getElementById('geminiLimits').hidden=!this.checked">Учитывать описания товаров</label>
 <div id="geminiLimits" class="mt-2 text-xs"><div class="flex flex-wrap gap-3 items-center">
@@ -813,6 +824,11 @@ body.dark #ratingTrigger.open{border-color:var(--ozon-amber)!important}
 <span>Использовать</span>
 </label>
 </h3>
+<div class="generation-options">
+<label>Лимит токенов ответа <input type="number" id="gigachatMaxTokens" min="10" max="1000" step="1"></label>
+<label>Креативность (Temperature) <input type="number" id="gigachatTemperature" min="0.01" max="2" step="0.01"></label>
+<small>Лимит от 10 до 1000 токенов. Температура от 0,01 до 2. Чем ниже значение, тем меньше вариативность.</small>
+</div>
 <div class="mb-3 text-sm">
 <label class="flex items-center gap-2"><input type="checkbox" checked class="checkbox-custom" id="gigachatDescriptions" onchange="document.getElementById('gigachatLimits').hidden=!this.checked">Учитывать описания товаров</label>
 <div id="gigachatLimits" class="mt-2 text-xs"><div class="flex flex-wrap gap-3 items-center">
@@ -847,7 +863,7 @@ body.dark #ratingTrigger.open{border-color:var(--ozon-amber)!important}
 </div>
 </div>
 </div>
-<p class="text-[10px] text-slate-500">Промпты и лимит токенов — общие для Gemini и GigaChat, см. поля ниже в карточке Gemini.</p>
+
 <div class="p-2 bg-slate-50/50 rounded border border-slate-300">
 <div class="flex items-center justify-between mb-1">
 <span class="text-xs font-medium text-blue-700">Остаток токенов (Freemium, /v1/balance)</span>
@@ -865,15 +881,8 @@ body.dark #ratingTrigger.open{border-color:var(--ozon-amber)!important}
 </div>
 
 <div class="glass rounded-xl p-5 mt-4">
-<h3 class="font-semibold mb-4 text-lg flex items-center"><i class="ph ph-chat-text mr-2 text-purple-400"></i> Промпты для AI (общие для Gemini и GigaChat)</h3>
+<h3 class="font-semibold mb-4 text-lg flex items-center"><i class="ph ph-chat-text mr-2 text-purple-400"></i> Системные инструкции (общие для Gemini и GigaChat)</h3>
 <div class="space-y-3">
-<div>
-<label class="text-xs text-slate-400 block mb-1">Лимит токенов ответа</label>
-<div class="flex items-center gap-4">
-<input type="number" id="geminiMaxTokens" class="w-24 bg-slate-50 border border-slate-300 rounded px-3 py-2 text-sm focus:border-blue-500 outline-none transition" placeholder="200" min="10" max="2048">
-<span class="text-[10px] text-slate-500">Для 2-3 предложений значение 150–200 — золотая середина.</span>
-</div>
-</div>
 <div>
 <label class="text-xs text-slate-400 block mb-1">Промпт для отзывов</label>
 <textarea id="geminiPromptTemplate" class="w-full bg-slate-50 border border-slate-300 rounded px-3 py-2 text-xs focus:border-blue-500 outline-none transition h-24 resize-y">Ты — помощник продавца на Ozon. Напиши вежливый, профессиональный ответ на отзыв покупателя, всегда старайся разобраться в ситуации. Всегда упоминай товар конкретный товар в тексте отзыва, чтобы улучшать SEO карточки. Учитывай рейтинг: если 4-5 звезд — поблагодари, если 3 — нейтрально-вежливый, если 1-2 — извинись и предложи решение. Ответ должен быть на русском языке, длиной не более 2 предложения. Никогда не используй символ —.</textarea>
@@ -1093,7 +1102,7 @@ if (e.key === 'ArrowRight') showReviewPhoto(1);
 }
 });
 
-addLog('info', 'Приложение запущено', { version: 'v.0.39 - Remove Cloudflare Worker guidance, add Client ID/Secret to auth-key encoder' });
+addLog('info', 'Приложение запущено', { version: 'v.0.40 - Remove Cloudflare Worker guidance, add Client ID/Secret to auth-key encoder' });
 });
 
 function resetDailyCounter() {
@@ -1104,14 +1113,33 @@ function resetDailyCounter() {
     addLog('info', 'Счетчик дневных запросов обнулен вручную');
 }
 
+const generationDefaults = {gemini:{MaxTokens:200,Temperature:0.7},gigachat:{MaxTokens:400,Temperature:0.2}};
+function generationValue(provider,key){
+    const el=document.getElementById(provider+key);
+    return el.value!=='' && el.validity.valid ? Number(el.value) : generationDefaults[provider][key];
+}
+function generationSettings(save){
+    for(const provider of Object.keys(generationDefaults)){
+        for(const key of ['MaxTokens','Temperature']){
+            const el=document.getElementById(provider+key);
+            const setting=provider+(key==='MaxTokens'?'_max_tokens':'_temperature');
+            if(!save) el.value=localStorage.getItem(setting) ?? generationDefaults[provider][key];
+            if(save && !el.reportValidity()) return false;
+            el.value=generationValue(provider,key);
+            if(save) localStorage.setItem(setting,el.value);
+        }
+    }
+    return true;
+}
 function loadSettings() {
+generationSettings(false);
 contextSettings(false);
 document.getElementById('ozonClientId').value = localStorage.getItem('ozon_clientId') || '';
 document.getElementById('ozonApiKey').value = localStorage.getItem('ozon_apiKey') || '';
 document.getElementById('geminiApiKey').value = localStorage.getItem('gemini_apiKey') || '';
 document.getElementById('geminiModel').value = localStorage.getItem('gemini_model') || '';
 document.getElementById('ozonCorsProxy').value = localStorage.getItem('ozon_corsProxy') || '';
-document.getElementById('geminiMaxTokens').value = localStorage.getItem('gemini_max_tokens') || '200';
+
 document.getElementById('geminiPromptTemplate').value = localStorage.getItem('gemini_prompt') ?? 'Ты — помощник продавца на Ozon. Напиши вежливый, профессиональный ответ на отзыв покупателя, всегда старайся разобраться в ситуации. Всегда упоминай товар конкретный товар в тексте отзыва, чтобы улучшать SEO карточки. Учитывай рейтинг: если 4-5 звезд — поблагодари, если 3 — нейтрально-вежливый, если 1-2 — извинись и предложи решение. Ответ должен быть на русском языке, длиной не более 2 предложения. Никогда не используй символ —.';
 document.getElementById('geminiPromptQuestions').value = localStorage.getItem('gemini_prompt_questions') ?? 'Ты — помощник продавца на Ozon. Ответь на вопрос покупателя о товаре вежливо, профессионально и информативно. Всегда упоминай конкретный товар. Ответ должен быть на русском языке, длиной не более 2-3 предложений. Никогда не используй символ —.';
 document.getElementById('maxPages').value = localStorage.getItem('max_pages') || '5';
@@ -1126,13 +1154,14 @@ updateSlowModeStatus();
 }
 
 function saveSettings() {
+if(!generationSettings(true)) return;
 contextSettings(true);
 localStorage.setItem('ozon_clientId', document.getElementById('ozonClientId').value.trim());
 localStorage.setItem('ozon_apiKey', document.getElementById('ozonApiKey').value.trim());
 localStorage.setItem('gemini_apiKey', document.getElementById('geminiApiKey').value.trim());
 localStorage.setItem('gemini_model', document.getElementById('geminiModel').value);
 localStorage.setItem('ozon_corsProxy', document.getElementById('ozonCorsProxy').value.trim());
-localStorage.setItem('gemini_max_tokens', document.getElementById('geminiMaxTokens').value.trim());
+
 localStorage.setItem('gemini_prompt', document.getElementById('geminiPromptTemplate').value.trim());
 localStorage.setItem('gemini_prompt_questions', document.getElementById('geminiPromptQuestions').value.trim());
 localStorage.setItem('max_pages', document.getElementById('maxPages').value.trim());
@@ -2543,7 +2572,9 @@ await gigachatRateLimiter.acquire();
 const url = ('/v1/chat/completions');
 const requestBody = {
 model: model || 'GigaChat',
-messages: [{ role: 'user', content: prompt }],
+messages: [...(prompt.system ? [{role:'system',content:prompt.system}] : []),
+    {role:'user',content:typeof prompt==='string'?prompt:prompt.user}],
+temperature:generationValue('gigachat','Temperature'),
 stream: false,
 max_tokens: maxTokens,
 repetition_penalty: 1
@@ -2645,14 +2676,14 @@ async function composePrompt(item,question,provider) {
     const template=field(question?'geminiPromptQuestions':'geminiPromptTemplate');
     const limit=document.getElementById(provider+'Descriptions').checked ? descriptionLimit(provider,question) : 0;
     const product=await productFor(item.sku,!!limit);
-    const lines=[template];
+    const lines=[];
     if(product?.name) lines.push('Товар: '+product.name);
     if(limit && product?.description) lines.push('Описание: '+Array.from(product.description).slice(0,limit).join(''));
     const name=customerName(item);
     if(name) lines.push('Имя покупателя: '+name);
     if(question) lines.push('Вопрос покупателя:',item.text || 'Без текста');
     else lines.push('Отзыв:','Оценка: '+item.rating+'/5','Текст: '+(item.text || 'Без текста'));
-    return lines.filter(Boolean).join('\n');
+    return {system:template, user:lines.filter(Boolean).join('\n')};
 }
 // Single point of contact with the Gemini API. Sends the key as a header
 // (x-goog-api-key) instead of a URL query parameter so it never ends up in
@@ -2661,8 +2692,9 @@ async function callGeminiGenerate(apiKey, model, maxTokens, prompt, logLabel, lo
 await geminiRateLimiter.acquire();
 const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 const requestBody = {
-contents: [{ parts: [{ text: prompt }] }],
-generationConfig: { temperature: 0.7, maxOutputTokens: maxTokens, topP: 0.95, topK: 40, responseMimeType: "text/plain" },
+...(prompt.system ? {systemInstruction:{parts:[{text:prompt.system}]}} : {}),
+contents: [{role:'user',parts:[{text:prompt.user}]}],
+generationConfig: { temperature:generationValue('gemini','Temperature'), maxOutputTokens: maxTokens, topP: 0.95, topK: 40, responseMimeType: "text/plain" },
 safetySettings: GEMINI_SAFETY_SETTINGS
 };
 addLog('request', logLabel, logMeta);
@@ -2728,7 +2760,7 @@ showToast('Превышен дневной лимит 500 запросов', 'er
 return;
 }
 
-const maxTokens = parseInt(field('geminiMaxTokens')) || 200;
+const maxTokens = generationValue(cfg.provider,"MaxTokens");
 const prompt = await composePrompt(review,false,cfg.provider);
 
 try {
@@ -2759,7 +2791,7 @@ showToast('Превышен дневной лимит 500 запросов', 'er
 return;
 }
 
-const maxTokens = parseInt(field('geminiMaxTokens')) || 200;
+const maxTokens = generationValue(cfg.provider,"MaxTokens");
 const prompt = await composePrompt(question,true,cfg.provider);
 
 try {
@@ -3419,14 +3451,14 @@ updateDailyCounterDisplay();
 
 async function generateSingleReviewWithAI(review) {
 const cfg = getActiveProviderConfigFromDOM();
-const maxTokens = parseInt(document.getElementById('geminiMaxTokens').value) || 200;
+const maxTokens = generationValue(cfg.provider,"MaxTokens");
 const prompt = await composePrompt(review,false,cfg.provider);
 return dispatchAIGenerate(cfg, maxTokens, prompt, `Запрос к AI (отзыв, ${cfg.provider})`, { model: cfg.model, review_id: review.id.substring(0, 8) });
 }
 
 async function generateSingleQuestionWithAI(question) {
 const cfg = getActiveProviderConfigFromDOM();
-const maxTokens = parseInt(document.getElementById('geminiMaxTokens').value) || 200;
+const maxTokens = generationValue(cfg.provider,"MaxTokens");
 const prompt = await composePrompt(question,true,cfg.provider);
 return dispatchAIGenerate(cfg, maxTokens, prompt, `Запрос к AI (вопрос, ${cfg.provider})`, { model: cfg.model, question_id: question.id.substring(0, 8) });
 }
