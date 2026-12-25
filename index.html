@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ozon Reviews AI Manager v.0.40</title>
+    <title>Ozon Reviews AI Manager v.0.40 Direct</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web@latest"></script>
@@ -426,7 +426,7 @@ body.dark #ratingTrigger.open{border-color:var(--ozon-amber)!important}
 <header class="rm-head">
 <div>
 <h1 class="brand-title text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 flex items-center">
-<i class="ph ph-chat-circle-text mr-2"></i>Ozon Reviews AI Manager v.0.40
+<i class="ph ph-chat-circle-text mr-2"></i>Ozon Reviews AI Manager v.0.40 Direct
 </h1>
 <p class="text-slate-400 text-sm mt-1">Управление отзывами и вопросами с AI-генерацией ответов</p>
 </div>
@@ -839,10 +839,23 @@ body.dark #ratingTrigger.open{border-color:var(--ozon-amber)!important}
 
 <div class="space-y-3">
 <div>
-<label class="text-xs">URL вашей функции Yandex Cloud<input type="url" id="gigaEndpoint" class="block border rounded p-2 w-full" placeholder="https://functions.yandexcloud.net/..."></label>
-<label class="text-xs">Пароль функции (APP_PASSWORD)<input type="password" id="gigachatAuthKey" autocomplete="off" oninput="updateStats()" class="block border rounded p-2 w-full"></label>
-<p class="text-xs">Ключ Сбера хранится в облаке. Пароль действует в этой вкладке до перезагрузки. Тексты для генерации передаются вашей функции и Сберу.</p>
-<input type="hidden" id="gigachatScope" value="server">
+<label class="text-xs text-slate-400 block mb-1">Ключ авторизации (Base64 Client ID:Client Secret)</label>
+<input type="password" id="gigachatAuthKey" autocomplete="off" oninput="updateStats()" class="w-full bg-slate-50 border border-slate-300 rounded px-3 py-2 text-sm focus:border-blue-500 outline-none transition" placeholder="Из личного кабинета GigaChat API, или соберите ниже из Client ID + Client Secret">
+<details class="mt-2">
+<summary class="text-[10px] text-blue-600 hover:text-blue-700 cursor-pointer">Нет готового ключа? Собрать из Client ID + Client Secret</summary>
+<div class="grid grid-cols-2 gap-2 mt-2">
+<input type="text" id="gigachatClientId" class="bg-slate-50 border border-slate-300 rounded px-3 py-2 text-sm focus:border-blue-500 outline-none transition" placeholder="Client ID">
+<input type="password" id="gigachatClientSecret" autocomplete="off" class="bg-slate-50 border border-slate-300 rounded px-3 py-2 text-sm focus:border-blue-500 outline-none transition" placeholder="Client Secret">
+</div>
+<button onclick="buildGigaChatAuthKey()" type="button" class="text-[10px] text-blue-600 hover:text-blue-700 underline mt-1">Закодировать в ключ авторизации</button>
+</details>
+<label class="text-xs text-slate-400 block mb-1">Scope</label>
+<select id="gigachatScope" class="w-full bg-slate-50 border border-slate-300 rounded px-3 py-2 text-sm focus:border-blue-500 outline-none transition">
+<option value="GIGACHAT_API_PERS">Физлицо (PERS)</option>
+<option value="GIGACHAT_API_B2B">ИП/юрлицо, пакет (B2B)</option>
+<option value="GIGACHAT_API_CORP">ИП/юрлицо, pay-as-you-go (CORP)</option>
+</select>
+<p class="text-xs text-slate-500 mt-2">Прямое соединение со Сбером. Данные авторизации действуют до перезагрузки страницы. Браузер может заблокировать доступ по CORS.</p>
 </div>
 <div class="grid grid-cols-1 gap-2">
 <div>
@@ -1102,7 +1115,7 @@ if (e.key === 'ArrowRight') showReviewPhoto(1);
 }
 });
 
-addLog('info', 'Приложение запущено', { version: 'v.0.40 - Remove Cloudflare Worker guidance, add Client ID/Secret to auth-key encoder' });
+addLog('info', 'Приложение запущено', { version: 'v.0.40 Direct' });
 });
 
 function resetDailyCounter() {
@@ -1144,7 +1157,7 @@ document.getElementById('geminiPromptTemplate').value = localStorage.getItem('ge
 document.getElementById('geminiPromptQuestions').value = localStorage.getItem('gemini_prompt_questions') ?? 'Ты — помощник продавца на Ozon. Ответь на вопрос покупателя о товаре вежливо, профессионально и информативно. Всегда упоминай конкретный товар. Ответ должен быть на русском языке, длиной не более 2-3 предложений. Никогда не используй символ —.';
 document.getElementById('maxPages').value = localStorage.getItem('max_pages') || '5';
 
-document.getElementById('gigaEndpoint').value = localStorage.getItem('gigaEndpoint') || '';
+
 document.getElementById('gigachatModel').value = localStorage.getItem('gigachat_model') || 'GigaChat-2';
 setAIProvider(localStorage.getItem('ai_provider') || 'gigachat', false);
 const savedSlowMode = localStorage.getItem('slow_mode');
@@ -1167,7 +1180,7 @@ localStorage.setItem('gemini_prompt_questions', document.getElementById('geminiP
 localStorage.setItem('max_pages', document.getElementById('maxPages').value.trim());
 localStorage.setItem('slow_mode', state.slowMode.toString());
 
-localStorage.setItem('gigaEndpoint', field('gigaEndpoint'));
+
 localStorage.setItem('gigachat_model', document.getElementById('gigachatModel').value);
 localStorage.setItem('ai_provider', state.aiProvider);
 
@@ -2522,15 +2535,45 @@ this.lastRequestTime = Date.now();
 }
 };
 
-function gigaRequest(path, password, payload) {
-    const endpoint = field('gigaEndpoint');
-    if (!/^https:\/\/functions\.yandexcloud\.net\/[a-zA-Z0-9_-]+$/.test(endpoint))
-        throw Error('Укажите URL функции без параметров и завершающего слеша');
-    if (!password) throw Error('Введите пароль функции');
-    return fetch(endpoint, {method:'POST', redirect:'error', credentials:'omit',
-        headers:{'Content-Type':'application/json'},body:JSON.stringify({path,password,payload})});
-}
 
+function buildGigaChatAuthKey(){
+ const id=field('gigachatClientId'), secret=field('gigachatClientSecret');
+ if(!id || !secret) return showToast('Заполните Client ID и Client Secret','error');
+ try {
+  document.getElementById('gigachatAuthKey').value=btoa(id+':'+secret);
+  document.getElementById('gigachatClientSecret').value='';
+  updateStats();
+  showToast('Ключ сформирован','success');
+ } catch {showToast('Проверьте символы в данных авторизации','error');}
+}
+let directSession;
+async function gigaRequest(path,key,payload){
+ if(!['/v1/models','/v1/balance','/v1/chat/completions'].includes(path)) throw Error('Неизвестный метод GigaChat');
+ const scope=field('gigachatScope');
+ const opts={credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'};
+ async function authorize(){
+   const res=await fetch('https://ngw.devices.sberbank.ru:9443/api/v2/oauth',{
+    ...opts,method:'POST',headers:{Authorization:'Basic '+key.replace(/^Basic +/i,''),RqUID:crypto.randomUUID(),
+    'Content-Type':'application/x-www-form-urlencoded',Accept:'application/json'},body:new URLSearchParams({scope})});
+   if(!res.ok) throw Error('OAuth HTTP '+res.status);
+   const data=await res.json();
+   if(!data.access_token) throw Error('Не получен токен GigaChat');
+   let expiry=Number(data.expires_at);
+   if(expiry<1e11)expiry*=1000;
+   return {token:data.access_token,expiry};
+ }
+ try {
+   if(!directSession || directSession.key!==key || directSession.scope!==scope || !(directSession.expiry>Date.now()+30000)){
+     directSession={key,scope,...await authorize()};
+   }
+   const session=directSession;
+   const headers={Authorization:'Bearer '+session.token,Accept:'application/json'};
+   if(payload)headers['Content-Type']='application/json';
+   const res=await fetch('https://api.giga.chat'+path,{...opts,headers,method:payload?'POST':'GET',body:payload?JSON.stringify(payload):undefined});
+   if(res.status===401 && directSession===session)directSession=null;
+   return res;
+ }catch(e){if(e instanceof TypeError)throw Error('Нет доступа к GigaChat. Проверьте CORS, TLS и сеть.');throw e;}
+}
 // GigaChat's docs (unlike Gemini's) don't publish an explicit chat/completions
 // RPM cap — only the token endpoint's own 10 req/sec limit is documented.
 // This fixed pace is a conservative precaution, not a confirmed hard limit.
@@ -2625,7 +2668,7 @@ async function checkGigaChatBalance() {
 const authKey = document.getElementById('gigachatAuthKey').value.trim();
 const scope = document.getElementById('gigachatScope').value;
 const display = document.getElementById('gigachatBalanceDisplay');
-if (!authKey) { showToast('Введите пароль функции', 'error'); return; }
+if (!authKey) { showToast('Введите ключ авторизации GigaChat', 'error'); return; }
 try {
 
 const url = ('/v1/balance');
@@ -2726,7 +2769,7 @@ return fullText;
 
 function getActiveProviderConfigFromStorage() {
 if (state.aiProvider === 'gigachat') {
-return { provider: 'gigachat', authKey: field('gigachatAuthKey'), scope: localStorage.getItem('gigachat_scope') || 'GIGACHAT_API_PERS', model: document.getElementById('gigachatModel').value };
+return { provider: 'gigachat', authKey: field('gigachatAuthKey'), scope: field('gigachatScope'), model: document.getElementById('gigachatModel').value };
 }
 return { provider: 'gemini', apiKey: localStorage.getItem('gemini_apiKey'), model: localStorage.getItem('gemini_model') || 'gemini-1.5-flash-latest' };
 }
@@ -2751,7 +2794,7 @@ return callGeminiGenerate(cfg.apiKey, cfg.model, maxTokens, prompt, logLabel, lo
 
 async function generateForReview(reviewId) {
 const cfg = getActiveProviderConfigFromStorage();
-if (!providerHasCredentials(cfg)) { showToast(cfg.provider === 'gigachat' ? 'Введите пароль функции' : 'Введите Gemini API Key', 'error'); return; }
+if (!providerHasCredentials(cfg)) { showToast(cfg.provider === 'gigachat' ? 'Введите ключ авторизации GigaChat' : 'Введите Gemini API Key', 'error'); return; }
 const review = state.reviews.find(r => r.id === reviewId);
 if (!review) return;
 
@@ -2782,7 +2825,7 @@ showToast(`Ошибка: ${e.message}`, 'error');
 
 async function generateForQuestion(questionId) {
 const cfg = getActiveProviderConfigFromStorage();
-if (!providerHasCredentials(cfg)) { showToast(cfg.provider === 'gigachat' ? 'Введите пароль функции' : 'Введите Gemini API Key', 'error'); return; }
+if (!providerHasCredentials(cfg)) { showToast(cfg.provider === 'gigachat' ? 'Введите ключ авторизации GigaChat' : 'Введите Gemini API Key', 'error'); return; }
 const question = state.questions.find(q => q.id === questionId);
 if (!question) return;
 
@@ -3303,7 +3346,7 @@ document.addEventListener('mousemove', onMove); document.addEventListener('mouse
 
 function generateWithAI() {
 const cfg = getActiveProviderConfigFromDOM();
-if (!providerHasCredentials(cfg)) { showToast(cfg.provider === 'gigachat' ? 'Введите пароль функции в Настройках' : 'Введите Gemini API Key в Настройках', 'error'); return; }
+if (!providerHasCredentials(cfg)) { showToast(cfg.provider === 'gigachat' ? 'Введите ключ авторизации GigaChat в Настройках' : 'Введите Gemini API Key в Настройках', 'error'); return; }
 
 if (state.isGenerating) { showToast('Генерация уже выполняется — дождитесь завершения или нажмите «Отмена»', 'info'); return; }
 
@@ -3526,7 +3569,7 @@ async function testGigaChatConnection() {
 const authKey = document.getElementById('gigachatAuthKey').value.trim();
 const scope = document.getElementById('gigachatScope').value;
 const model = document.getElementById('gigachatModel').value || 'GigaChat';
-if (!authKey) return showToast('Введите пароль функции', 'error');
+if (!authKey) return showToast('Введите ключ авторизации GigaChat', 'error');
 try {
 document.getElementById('gigaResult').textContent = 'Проверяем генерацию…';
 const result = await callGigaChatGenerate(authKey, scope, model, 30, 'Привет! Ответь одним словом.', 'Тест подключения к GigaChat', { model });
@@ -3539,7 +3582,7 @@ document.getElementById('gigaResult').textContent = err.message;
 async function updateGigaChatModels() {
 const authKey = document.getElementById('gigachatAuthKey').value.trim();
 const scope = document.getElementById('gigachatScope').value;
-if (!authKey) { showToast('Введите пароль функции', 'error'); return; }
+if (!authKey) { showToast('Введите ключ авторизации GigaChat', 'error'); return; }
 try {
 
 const url = ('/v1/models');
