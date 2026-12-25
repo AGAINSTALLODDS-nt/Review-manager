@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ozon Reviews AI Manager v.0.33</title>
+    <title>Ozon Reviews AI Manager v.0.35</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web@latest"></script>
@@ -217,7 +217,7 @@
         .provider-inactive { opacity: 0.55; }
         .provider-inactive input:not(#providerCheckGemini):not(#providerCheckGigachat),
         .provider-inactive select, .provider-inactive textarea, .provider-inactive button { pointer-events: none; }
-/* Review Manager 0.33 */
+/* Review Manager 0.35 */
 .hidden{display:none!important}
 .rm{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:clamp(12px,1.35vw,26px) clamp(12px,2.1vw,40px) 12px}
 .rm-head,.rm-tabs,.rm-foot,.tools,.filters,.filters>div,.empty-prompt,.more{display:flex;align-items:center}
@@ -357,6 +357,28 @@
 @media(max-width:860px){
 #reviewFilters>div:last-child{grid-column:1/-1}
 }
+
+.rm .more{column-gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.rm .more button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;font-size:14px;padding:7px 13px;border-radius:7px}
+.rm .more .refresh{border:1px solid var(--ozon-border);background:var(--ozon-card);color:var(--ozon-text)}
+.rm .more .refresh:hover{color:var(--ozon-blue);border-color:var(--ozon-blue)}
+.rm .more button:disabled{opacity:.52}
+.rm .more span[role=status]{flex-basis:100%}
+.rm .filters .clear-filters{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px 7px;border-radius:5px;font-size:13px;font-weight:500;line-height:20px}
+.rm .filters .clear-filters:hover{background:var(--ozon-blue-light);text-decoration:none}
+@media(min-width:1711px) and (max-width:1960px){
+#reviewFilters{column-gap:9px}
+#reviewFilters #filterHasMedia,#reviewFilters #sortHasText{width:112px}
+#reviewFilters #searchSku{width:108px}
+}
+@media(max-width:860px){
+.rm #reviewFilters>button{grid-column:2;align-self:end;height:35px}
+.rm #reviewFilters>div:nth-child(5){grid-column:1}
+}
+@media(max-width:520px){
+.rm .more button{font-size:12px;padding:6px 9px}
+.rm .more button i{display:none}
+}
     </style>
 </head>
 <body class="min-h-screen">
@@ -365,7 +387,7 @@
 <header class="rm-head">
 <div>
 <h1 class="brand-title text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 flex items-center">
-<i class="ph ph-chat-circle-text mr-2"></i>Ozon Reviews AI Manager v.0.33
+<i class="ph ph-chat-circle-text mr-2"></i>Ozon Reviews AI Manager v.0.35
 </h1>
 <p class="text-slate-400 text-sm mt-1">Управление отзывами и вопросами с AI-генерацией ответов</p>
 </div>
@@ -406,7 +428,7 @@
 <nav class="rm-tabs" aria-label="Разделы"><button class="tab-btn active" onclick="switchTab('reviews')" id="tabBtnReviews"><i class="ph ph-star"></i> Отзывы</button>
 <button class="tab-btn" onclick="switchTab('questions')" id="tabBtnQuestions"><i class="ph ph-question"></i> Вопросы</button>
 
-<div id="reloadReviews"></div><div id="reloadQuestions"></div></nav>
+</nav>
 <section id="toolbar" class="glass tools" aria-label="Фильтры и действия">
 <div id="reviewFilters" class="filters"><div class="flex items-center gap-2">
 <label for="filterStatus">Статус:</label>
@@ -475,7 +497,7 @@
 <option value="no">Без медиа</option>
 </select>
 </div>
-
+<button type="button" class="clear-filters hidden" id="clearReviews" onclick="resetFilters('Reviews')" title="Сбросить фильтры и сортировку"><i class="ph ph-x"></i>Сбросить</button>
 </div>
 <div id="questionFilters" class="filters hidden"><div class="flex items-center gap-2">
 <label for="filterQuestionStatus">Статус:</label>
@@ -499,7 +521,7 @@
 <option value="asc">Старые</option>
 </select>
 </div>
-<button onclick="applyQuestionFilters()" class="text-xs text-blue-400 hover:text-blue-300"><i class="ph ph-funnel"></i> Применить</button>
+<button type="button" class="clear-filters hidden" id="clearQuestions" onclick="resetFilters('Questions')" title="Сбросить фильтры и сортировку"><i class="ph ph-x"></i>Сбросить</button>
 </div>
 <span id="statsDisplay" class="text-xs text-slate-400 flex items-center">Загружено: 0 | Выбрано: 0</span>
 <div class="flex gap-2 items-center" title="Работа с выбранными строками">
@@ -523,7 +545,7 @@
 
 
 <div class="table-space">
-<div class="empty-prompt" id="startReviews"><span>Нажмите</span><button onclick="fetchReviews()" id="btnFetch" title="Загрузить отзывы" class="btn btn-primary px-4 py-2 rounded-lg text-white text-sm font-medium flex items-center">
+<div class="empty-prompt" id="startReviews"><span>Нажмите</span><button onclick="refreshList('Reviews')" id="btnFetch" title="Загрузить отзывы" class="btn btn-primary px-4 py-2 rounded-lg text-white text-sm font-medium flex items-center">
 <i class="ph ph-arrow-clockwise mr-2"></i> Загрузить отзывы
 </button>
 <span>для начала</span></div>
@@ -570,9 +592,9 @@
 </div>
 </div>
 <div class="more">
-<button onclick="fetchReviews(true)" id="btnLoadMore" class="btn px-4 py-2 glass rounded-lg text-sm hidden hover:bg-slate-100">
-<i class="ph ph-arrow-down mr-2"></i> Загрузить ещё
-</button>
+<button onclick="fetchReviews(true)" id="btnLoadMore" class="btn btn-primary text-white" disabled>
+<i class="ph ph-arrow-down mr-2"></i>Загрузить ещё</button>
+<div class="hidden" id="reloadReviews"></div>
 </div>
 </div>
 <!-- TAB QUESTIONS -->
@@ -584,7 +606,7 @@
 
 
 <div class="table-space">
-<div class="empty-prompt" id="startQuestions"><span>Нажмите</span><button onclick="fetchQuestions()" id="btnFetchQuestions" title="Загрузить вопросы" class="btn btn-primary px-4 py-2 rounded-lg text-white text-sm font-medium flex items-center">
+<div class="empty-prompt" id="startQuestions"><span>Нажмите</span><button onclick="refreshList('Questions')" id="btnFetchQuestions" title="Загрузить вопросы" class="btn btn-primary px-4 py-2 rounded-lg text-white text-sm font-medium flex items-center">
 <i class="ph ph-arrow-clockwise mr-2"></i> Загрузить вопросы
 </button>
 <span>для начала</span></div>
@@ -627,10 +649,10 @@
 </table>
 </div>
 </div>
-<div class="more">
-<button onclick="fetchQuestions(true)" id="btnLoadMoreQuestions" class="btn px-4 py-2 glass rounded-lg text-sm hidden hover:bg-slate-100">
-<i class="ph ph-arrow-down mr-2"></i> Загрузить ещё
-</button>
+<div class="more"><span id="questionPageHint" role="status" class="hidden text-center text-xs text-slate-500"></span>
+<button onclick="fetchQuestions(true)" id="btnLoadMoreQuestions" class="btn btn-primary text-white" disabled>
+<i class="ph ph-arrow-down mr-2"></i>Загрузить ещё</button>
+<div class="hidden" id="reloadQuestions"></div>
 </div>
 </div>
 <footer class="rm-foot"><button onclick="toggleTheme()" class="btn px-4 py-2 glass rounded-lg text-sm flex items-center hover:bg-slate-100 transition" title="Переключить тему">
@@ -1020,7 +1042,7 @@ if (e.key === 'ArrowRight') showReviewPhoto(1);
 }
 });
 
-addLog('info', 'Приложение запущено', { version: 'v.0.33 - Remove Cloudflare Worker guidance, add Client ID/Secret to auth-key encoder' });
+addLog('info', 'Приложение запущено', { version: 'v.0.35 - Remove Cloudflare Worker guidance, add Client ID/Secret to auth-key encoder' });
 });
 
 function resetDailyCounter() {
@@ -1163,7 +1185,39 @@ document.getElementById('progressDetail').textContent = d;
 }
 function hideProgress() { document.getElementById('progressContainer').classList.add('hidden'); }
 
+function refreshList(tab) {
+    const items = tab === 'Reviews' ? state.reviews : state.questions;
+    if (items.some(item => item.response?.trim()) &&
+        !window.confirm('Список загрузится с первой страницы. Черновики строк, которые не попадут в новый список, будут потеряны. Продолжить?')) return;
+    return tab === 'Reviews' ? fetchReviews() : fetchQuestions();
+}
+
+function resetFilters(tab) {
+    if (tab === 'Reviews') {
+        document.getElementById('filterStatus').value = 'ALL';
+        document.getElementById('searchSku').value = '';
+        document.getElementById('sortHasText').value = 'all';
+        document.getElementById('filterHasMedia').value = 'all';
+        state.selectedRatings = new Set(['any']);
+        closeRatingDropdown();
+        updateRatingTrigger();
+        if (field('sortDate') === 'asc') toggleReviewDate();
+        else applyFilters();
+    } else {
+        document.getElementById('filterQuestionStatus').value = 'ALL';
+        document.getElementById('searchQuestionSku').value = '';
+        document.getElementById('sortQuestionDate').value = 'desc';
+        applyQuestionFilters();
+    }
+}
+
 function syncWorkspace() {
+    const reviewActive = field('filterStatus') !== 'ALL' || field('searchSku') ||
+        field('sortHasText') !== 'all' || field('filterHasMedia') !== 'all' ||
+        !state.selectedRatings.has('any') || field('sortDate') === 'asc';
+    const questionActive = field('filterQuestionStatus') !== 'ALL' || field('searchQuestionSku') || field('sortQuestionDate') === 'asc';
+    document.getElementById('clearReviews').classList.toggle('hidden', !reviewActive);
+    document.getElementById('clearQuestions').classList.toggle('hidden', !questionActive);
     const reviews = state.currentTab === 'reviews', questions = state.currentTab === 'questions';
     for (const id of ['toolbar','exchange']) document.getElementById(id).classList.toggle('hidden', !reviews && !questions);
     for (const [tab,active,rows,button] of [
@@ -1182,15 +1236,33 @@ function syncWorkspace() {
             if (filled) reload.appendChild(btn);
             else start.insertBefore(btn,start.lastElementChild);
         }
+        const isReview = tab === 'Reviews';
+        const prev = isReview ? sourceKey : questionListKey;
+        const changed = !!prev && prev !== (isReview ? source().key : questionSourceKey());
+        const busy = isReview ? state.isLoading : questionListLoading;
+        const more = document.getElementById(isReview ? 'btnLoadMore' : 'btnLoadMoreQuestions');
+        const next = isReview ? state.hasNextPage && state.lastReviewId : state.hasNextQuestionPage && state.lastQuestionId;
+        more.disabled = busy || !next || changed || !prev;
+        more.title = busy ? 'Идёт загрузка' : !prev ? 'Сначала загрузите список' :
+            changed ? 'Сначала загрузите список по новым фильтрам' :
+            next ? 'Добавить следующие страницы к списку' : 'Следующих страниц нет';
+        const label = !filled ? (isReview?'Загрузить отзывы':'Загрузить вопросы') :
+            changed ? 'Загрузить по фильтрам' : 'Обновить список';
+        if (btn.dataset.label !== label) {
+            btn.dataset.label = label;
+            btn.innerHTML = '<i class="ph ph-arrow-clockwise mr-2"></i>'+label;
+            btn.title = filled ? 'Загрузить с первой страницы по текущим фильтрам' : label;
+        }
+        btn.classList.toggle('refresh',filled && !changed);
+        btn.disabled = busy;
     }
 }
 
 function updateStats() {
 syncWorkspace();
-document.getElementById('btnLoadMoreQuestions').classList.toggle('hidden',
-    !state.hasNextQuestionPage || !state.lastQuestionId || questionListKey !== questionSourceKey());
-const changed = sourceKey && sourceKey !== source().key;
-document.getElementById('btnLoadMore').classList.toggle('hidden', !state.hasNextPage || !!changed);
+const hint = document.getElementById('questionPageHint');
+hint.textContent = questionListKey === questionSourceKey() && !questionListLoading ? questionPageNotice : '';
+hint.classList.toggle('hidden', !hint.textContent);
 let loaded, selected, inTable;
 if (state.currentTab === 'reviews') {
 loaded = state.reviews.length;
@@ -1205,7 +1277,7 @@ loaded = state.reviews.length + state.questions.length;
 selected = state.selectedIds.size + state.selectedQuestionIds.size;
 inTable = state.filteredReviews.length + state.filteredQuestions.length;
 }
-document.getElementById('statsDisplay').textContent = `Загружено: ${loaded} | В таблице: ${inTable} | Выбрано: ${selected}${changed && state.currentTab === "reviews" ? " · Для новой выборки нажмите «Загрузить отзывы»" : ""}`;
+document.getElementById('statsDisplay').textContent = `Загружено: ${loaded} | В таблице: ${inTable} | Выбрано: ${selected}`;
 document.getElementById('btnExport').disabled = inTable === 0;
 document.getElementById('btnImport').disabled = inTable === 0;
 document.getElementById('btnSend').disabled = selected === 0;
@@ -1541,7 +1613,8 @@ async function productFor(sku) {
 
 let questionCardVersion = 0;
 let questionListLoading = false;
-let questionListKey = '';
+let questionListKey = '', questionPageNotice = '';
+const questionCursors = new Set();
 function questionSourceKey() {
     return JSON.stringify([field('ozonClientId'), field('filterQuestionStatus'), field('sortQuestionDate')]);
 }
@@ -1560,12 +1633,12 @@ async function loadQuestionCards(candidates, needsLookup, version) {
             if (i + 50 < keys.length) await sleep(300);
         }
         if (keys.some(key => !state.productDescriptions[key])) {
-            showToast('Ozon вернул не все карточки. Для повтора нажмите «Применить».', 'error');
+            showToast('Ozon вернул не все карточки. Для повтора обновите список.', 'error');
         }
     } catch (e) {
         if (!active()) return;
         addLog('error', 'Загрузка карточек для вопросов', e.message);
-        showToast('Часть карточек не загружена. Для повтора нажмите «Применить».', 'error');
+        showToast('Часть карточек не загружена. Для повтора обновите список.', 'error');
     } finally {
         // Re-evaluate name/offer filters once, without automatically retrying missing SKUs.
         if (active() && needsLookup) applyQuestionFilters(false);
@@ -1750,7 +1823,7 @@ async function fetchReviews(append = false) {
         return showBannerError('Для загрузки укажите полный числовой Ozon ID.');
     const query = source();
     if (append && (sourceKey !== query.key || !state.hasNextPage || !state.lastReviewId))
-        return showBannerError('Изменились условия. Нажмите «Загрузить отзывы».');
+        return showBannerError('Изменились условия. Нажмите «Загрузить по фильтрам».');
     if (seller !== null && seller !== client) {
         seller = client;
         state.productDescriptions = {};
@@ -1853,16 +1926,21 @@ return;
 if (questionListLoading) return;
 const key = questionSourceKey();
 if (append && (key !== questionListKey || !state.hasNextQuestionPage || !state.lastQuestionId)) {
-    return showToast('Для новой выборки нажмите «Загрузить вопросы».', 'info');
+    return showToast('Нажмите «Загрузить по фильтрам».', 'info');
 }
+const drafts = new Map(questionListKey && JSON.parse(questionListKey)[0] === clientId.trim() ? state.questions.map(q=>[q.id,q.response]) : []);
 questionListLoading = true;
+questionPageNotice = '';
+document.getElementById('btnLoadMoreQuestions').disabled = true;
 document.getElementById('btnFetchQuestions').disabled=true;
 ++questionCardVersion;
 questionListKey = key;
+syncWorkspace();
 document.getElementById('tableLoadingQuestions').classList.remove('hidden');
 document.getElementById('errorBannerQuestions').classList.add('hidden');
 
 if (!append) {
+questionCursors.clear();
 state.questions = [];
 state.lastQuestionId = null;
 state.hasNextQuestionPage = false;
@@ -1871,13 +1949,14 @@ state.selectedQuestionIds.clear();
 
 const limit = 100;
 const sortDir = document.getElementById('sortQuestionDate').value === 'asc' ? 'ASC' : 'DESC';
-const maxPages = parseInt(document.getElementById('maxPages').value) || 5;
+const maxPages = Math.max(1, Math.min(20, parseInt(field('maxPages')) || 5));
 const statusFilter = document.getElementById('filterQuestionStatus').value;
 
 try {
 let page = 0;
 
 while (page < maxPages) {
+if (key !== questionSourceKey()) throw Error('Условия изменены. Загрузите вопросы заново.');
 const requestBody = {
 limit: limit,
 sort_dir: sortDir,
@@ -1903,9 +1982,21 @@ throw new Error(`HTTP ${res.status}: ${errorData.message || errorData.code || re
 }
 
 const data = await res.json();
-const questionsList = data.questions || [];
+if (key !== questionSourceKey()) throw Error('Условия изменены. Загрузите вопросы заново.');
+const questionsList = data.questions ?? [];
+if (!Array.isArray(questionsList)) throw Error('Неверный формат списка вопросов');
 addLog('response', `Получено вопросов: ${questionsList.length}`, { has_next: data.has_next });
 
+const cursor = String(data.last_id ?? '').trim();
+const repeated = cursor && questionCursors.has(cursor);
+const explicitNext = data.has_next === true;
+const manualNext = data.has_next == null && questionsList.length > 0;
+state.hasNextQuestionPage = Boolean(cursor && !repeated && (explicitNext || manualNext));
+state.lastQuestionId = state.hasNextQuestionPage ? cursor : null;
+if (state.lastQuestionId) questionCursors.add(cursor);
+if (explicitNext && !cursor) questionPageNotice = 'Ozon не передал last_id. Загрузите вопросы заново.';
+else if (repeated && (explicitNext || manualNext)) questionPageNotice = 'Ozon повторил last_id. Дозагрузка остановлена.';
+else if (manualNext && cursor) questionPageNotice = 'Проверить следующую страницу';
 if (questionsList.length === 0) break;
 
 questionsList.forEach(q => {
@@ -1916,7 +2007,7 @@ sku: q.sku,
 text: q.text || '',
 published_at: q.published_at,
 status: q.status || 'NEW',
-response: '',
+response: drafts.get(q.id) || '',
 author_name: q.author_name || 'Аноним',
 answers_count: q.answers_count || 0,
 product_url: q.product_url || '',
@@ -1925,23 +2016,23 @@ question_link: q.question_link || ''
 }
 });
 
-state.lastQuestionId = data.last_id || null;
-state.hasNextQuestionPage = data.has_next;
+
 
 page++;
 updateProgress(page, maxPages, `Загружено ${state.questions.length} вопросов (${page}/${maxPages} стр.)`);
 
-if (page < maxPages && data.has_next) {
+if (page < maxPages && explicitNext && state.hasNextQuestionPage) {
 await sleep(500);
 }
 
-if (!data.has_next) break;
+if (!explicitNext || !state.hasNextQuestionPage) break;
 }
 
 showToast(`Загружено ${state.questions.length} вопросов`, 'success');
 addLog('info', 'Загрузка вопросов завершена', { total: state.questions.length });
 
 } catch (e) {
+questionPageNotice = state.hasNextQuestionPage ? 'Ошибка загрузки. Повторите дозагрузку.' : 'Ошибка загрузки. Обновите список.';
 addLog('error', 'Ошибка загрузки вопросов', e.message);
 showToast(`Ошибка: ${e.message}`, 'error');
 } finally {
