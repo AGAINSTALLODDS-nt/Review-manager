@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ozon Reviews AI Manager v.0.37</title>
+    <title>Ozon Reviews AI Manager v.0.38</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web@latest"></script>
@@ -219,7 +219,7 @@
         .provider-inactive { opacity: 0.55; }
         .provider-inactive input:not(#providerCheckGemini):not(#providerCheckGigachat),
         .provider-inactive select, .provider-inactive textarea, .provider-inactive button { pointer-events: none; }
-/* Review Manager 0.37 */
+/* Review Manager 0.38 */
 .hidden{display:none!important}
 .rm{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:clamp(12px,1.35vw,26px) clamp(12px,2.1vw,40px) 12px}
 .rm-head,.rm-tabs,.rm-foot,.tools,.filters,.filters>div,.empty-prompt,.more{display:flex;align-items:center}
@@ -418,7 +418,7 @@ body.dark #ratingTrigger.open{border-color:var(--ozon-amber)!important}
 <header class="rm-head">
 <div>
 <h1 class="brand-title text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 flex items-center">
-<i class="ph ph-chat-circle-text mr-2"></i>Ozon Reviews AI Manager v.0.37
+<i class="ph ph-chat-circle-text mr-2"></i>Ozon Reviews AI Manager v.0.38
 </h1>
 <p class="text-slate-400 text-sm mt-1">Управление отзывами и вопросами с AI-генерацией ответов</p>
 </div>
@@ -760,6 +760,14 @@ body.dark #ratingTrigger.open{border-color:var(--ozon-amber)!important}
 <span>Использовать</span>
 </label>
 </h3>
+<div class="mb-3 text-sm">
+<label class="flex items-center gap-2"><input type="checkbox" checked class="checkbox-custom" id="geminiDescriptions" onchange="document.getElementById('geminiLimits').hidden=!this.checked">Учитывать описания товаров</label>
+<div id="geminiLimits" class="mt-2 text-xs"><div class="flex flex-wrap gap-3 items-center">
+<span>Лимит описания в символах</span>
+<label>Отзывы <input type="number" min="1" max="10000" class="border rounded p-1 w-20" id="geminiReviewChars"></label>
+<label>Вопросы <input type="number" min="1" max="10000" class="border rounded p-1 w-20" id="geminiQuestionChars"></label>
+</div></div></div>
+
 <div class="space-y-3">
 <div><label class="text-xs text-slate-400 block mb-1">API Key</label><input type="password" id="geminiApiKey" class="w-full bg-slate-50 border border-slate-300 rounded px-3 py-2 text-sm focus:border-blue-500 outline-none transition" placeholder="Введите ваш API ключ Gemini"></div>
 <div>
@@ -803,6 +811,14 @@ body.dark #ratingTrigger.open{border-color:var(--ozon-amber)!important}
 <span>Использовать</span>
 </label>
 </h3>
+<div class="mb-3 text-sm">
+<label class="flex items-center gap-2"><input type="checkbox" checked class="checkbox-custom" id="gigachatDescriptions" onchange="document.getElementById('gigachatLimits').hidden=!this.checked">Учитывать описания товаров</label>
+<div id="gigachatLimits" class="mt-2 text-xs"><div class="flex flex-wrap gap-3 items-center">
+<span>Лимит описания в символах</span>
+<label>Отзывы <input type="number" min="1" max="10000" class="border rounded p-1 w-20" id="gigachatReviewChars"></label>
+<label>Вопросы <input type="number" min="1" max="10000" class="border rounded p-1 w-20" id="gigachatQuestionChars"></label>
+</div></div></div>
+
 <div class="space-y-3">
 <div>
 <label class="text-xs">URL вашей функции Yandex Cloud<input type="url" id="gigaEndpoint" class="block border rounded p-2 w-full" placeholder="https://functions.yandexcloud.net/..."></label>
@@ -1075,7 +1091,7 @@ if (e.key === 'ArrowRight') showReviewPhoto(1);
 }
 });
 
-addLog('info', 'Приложение запущено', { version: 'v.0.37 - Remove Cloudflare Worker guidance, add Client ID/Secret to auth-key encoder' });
+addLog('info', 'Приложение запущено', { version: 'v.0.38 - Remove Cloudflare Worker guidance, add Client ID/Secret to auth-key encoder' });
 });
 
 function resetDailyCounter() {
@@ -1087,14 +1103,15 @@ function resetDailyCounter() {
 }
 
 function loadSettings() {
+contextSettings(false);
 document.getElementById('ozonClientId').value = localStorage.getItem('ozon_clientId') || '';
 document.getElementById('ozonApiKey').value = localStorage.getItem('ozon_apiKey') || '';
 document.getElementById('geminiApiKey').value = localStorage.getItem('gemini_apiKey') || '';
 document.getElementById('geminiModel').value = localStorage.getItem('gemini_model') || '';
 document.getElementById('ozonCorsProxy').value = localStorage.getItem('ozon_corsProxy') || '';
 document.getElementById('geminiMaxTokens').value = localStorage.getItem('gemini_max_tokens') || '200';
-document.getElementById('geminiPromptTemplate').value = localStorage.getItem('gemini_prompt') || 'Ты — помощник продавца на Ozon. Напиши вежливый, профессиональный ответ на отзыв покупателя, всегда старайся разобраться в ситуации. Всегда упоминай товар конкретный товар в тексте отзыва, чтобы улучшать SEO карточки. Учитывай рейтинг: если 4-5 звезд — поблагодари, если 3 — нейтрально-вежливый, если 1-2 — извинись и предложи решение. Ответ должен быть на русском языке, длиной не более 2 предложения. Никогда не используй символ —.';
-document.getElementById('geminiPromptQuestions').value = localStorage.getItem('gemini_prompt_questions') || 'Ты — помощник продавца на Ozon. Ответь на вопрос покупателя о товаре вежливо, профессионально и информативно. Всегда упоминай конкретный товар. Ответ должен быть на русском языке, длиной не более 2-3 предложений. Никогда не используй символ —.';
+document.getElementById('geminiPromptTemplate').value = localStorage.getItem('gemini_prompt') ?? 'Ты — помощник продавца на Ozon. Напиши вежливый, профессиональный ответ на отзыв покупателя, всегда старайся разобраться в ситуации. Всегда упоминай товар конкретный товар в тексте отзыва, чтобы улучшать SEO карточки. Учитывай рейтинг: если 4-5 звезд — поблагодари, если 3 — нейтрально-вежливый, если 1-2 — извинись и предложи решение. Ответ должен быть на русском языке, длиной не более 2 предложения. Никогда не используй символ —.';
+document.getElementById('geminiPromptQuestions').value = localStorage.getItem('gemini_prompt_questions') ?? 'Ты — помощник продавца на Ozon. Ответь на вопрос покупателя о товаре вежливо, профессионально и информативно. Всегда упоминай конкретный товар. Ответ должен быть на русском языке, длиной не более 2-3 предложений. Никогда не используй символ —.';
 document.getElementById('maxPages').value = localStorage.getItem('max_pages') || '5';
 
 document.getElementById('gigaEndpoint').value = localStorage.getItem('gigaEndpoint') || '';
@@ -1107,6 +1124,7 @@ updateSlowModeStatus();
 }
 
 function saveSettings() {
+contextSettings(true);
 localStorage.setItem('ozon_clientId', document.getElementById('ozonClientId').value.trim());
 localStorage.setItem('ozon_apiKey', document.getElementById('ozonApiKey').value.trim());
 localStorage.setItem('gemini_apiKey', document.getElementById('geminiApiKey').value.trim());
@@ -1668,13 +1686,13 @@ function scheduleCards() {
     }, 250);
 }
 
-async function productFor(sku) {
+async function productFor(sku, includeDescription=true) {
     const cache = descriptionCache;
     try {
         await ensureCards([sku]);
         if (cache !== descriptionCache) throw Error('Сменился продавец');
         const product = state.productDescriptions[sku];
-        if (product?.description || !product?.offer_id) return product;
+        if (!includeDescription || product?.description || !product?.offer_id) return product;
         const id = product.offer_id;
         if (!cache.has(id)) {
             cache.set(id, ozonRead('/v1/product/info/description', {offer_id: id})
@@ -1762,6 +1780,7 @@ body: JSON.stringify({ review_id: r.id })
 });
 if (res.ok) {
 const data = await res.json();
+if (!r.is_anonymous && !r.is_anonym && !customerName(r)) r.author_name = customerName(data);
 r.photos = (data.photos || []).map(p => p.url).filter(Boolean);
 r.videos = (data.videos || []).map(v => ({ url: v.url, preview_url: v.preview_url || v.short_video_preview_url || v.url })).filter(v => v.url);
 } else {
@@ -2092,7 +2111,7 @@ text: q.text || '',
 published_at: q.published_at,
 status: q.status || 'NEW',
 response: drafts.get(q.id) || '',
-author_name: q.author_name || 'Аноним',
+author_name: customerName(q) || 'Аноним',
 answers_count: q.answers_count || 0,
 product_url: q.product_url || '',
 question_link: q.question_link || ''
@@ -2589,28 +2608,45 @@ addLog('error', 'GigaChat Balance Error', err.message);
 }
 }
 
-function buildProductInfoBlock(sku) {
-const prod = state.productDescriptions[String(sku)];
-if (!prod) return '';
-let info = `Товар: ${prod.name}\nOzon ID: ${sku}\n`;
-if (prod.description) info += `Описание: ${prod.description.substring(0, 200)}\n`;
-return info;
+const descriptionDefaults = {gemini:[600,2000],gigachat:[1000,4000]};
+function descriptionLimit(provider, question) {
+    const input=document.getElementById(provider+(question?'QuestionChars':'ReviewChars'));
+    const n=Number(input.value);
+    return Number.isInteger(n) && n>=1 && n<=10000 ? n : descriptionDefaults[provider][Number(question)];
 }
-
-function buildReviewPrompt(review, template) {
-return `${template}\n${buildProductInfoBlock(review.sku)}\nОтзыв:\nОценка: ${review.rating}/5\nТекст: ${review.text || 'Без текста'}\nНапиши ответ:`;
+function contextSettings(save) {
+    for(const provider of Object.keys(descriptionDefaults)) {
+        const check=document.getElementById(provider+'Descriptions');
+        if(save) localStorage.setItem(check.id,String(check.checked));
+        else check.checked=localStorage.getItem(check.id)!=='false';
+        for(const question of [false,true]) {
+            const input=document.getElementById(provider+(question?'QuestionChars':'ReviewChars'));
+            if(!save) input.value=localStorage.getItem(input.id)||'';
+            input.value=descriptionLimit(provider,question);
+            if(save) localStorage.setItem(input.id,String(input.value));
+        }
+        document.getElementById(provider+'Limits').hidden=!check.checked;
+    }
 }
-
-const GENERIC_AUTHOR_NAMES = new Set(['пользователь ozon', 'аноним', 'anonymous', '']);
-
-function buildQuestionPrompt(question, template) {
-const authorName = (question.author_name || '').trim();
-const nameLine = authorName && !GENERIC_AUTHOR_NAMES.has(authorName.toLowerCase())
-? `Имя покупателя: ${authorName} (можешь обратиться по имени, если уместно)\n`
-: '';
-return `${template}\n${buildProductInfoBlock(question.sku)}\n${nameLine}Вопрос покупателя:\n${question.text || 'Без текста'}\nНапиши ответ:`;
+function customerName(item) {
+    if(item.is_anonymous || item.is_anonym || item.author?.is_anonymous) return '';
+    const name=[item.author_name,item.author?.name,item.author,item.buyer_name,item.customer_name]
+        .find(v=>typeof v==='string' && v.trim())?.trim() || '';
+    return /^(аноним(ный покупатель)?|anonymous|пользователь( ozon)?|покупатель( ozon)?|ozon user|скрыто|имя скрыто|[-—*]+)$/i.test(name) ? '' : name;
 }
-
+async function composePrompt(item,question,provider) {
+    const template=field(question?'geminiPromptQuestions':'geminiPromptTemplate');
+    const limit=document.getElementById(provider+'Descriptions').checked ? descriptionLimit(provider,question) : 0;
+    const product=await productFor(item.sku,!!limit);
+    const lines=[template];
+    if(product?.name) lines.push('Товар: '+product.name);
+    if(limit && product?.description) lines.push('Описание: '+Array.from(product.description).slice(0,limit).join(''));
+    const name=customerName(item);
+    if(name) lines.push('Имя покупателя: '+name);
+    if(question) lines.push('Вопрос покупателя:',item.text || 'Без текста');
+    else lines.push('Отзыв:','Оценка: '+item.rating+'/5','Текст: '+(item.text || 'Без текста'));
+    return lines.filter(Boolean).join('\n');
+}
 // Single point of contact with the Gemini API. Sends the key as a header
 // (x-goog-api-key) instead of a URL query parameter so it never ends up in
 // browser history, proxy logs, or the network panel's request line.
@@ -2685,10 +2721,8 @@ showToast('Превышен дневной лимит 500 запросов', 'er
 return;
 }
 
-const promptTemplate = localStorage.getItem('gemini_prompt') || 'Ты — помощник продавца на Ozon.';
-const maxTokens = parseInt(localStorage.getItem('gemini_max_tokens')) || 200;
-await productFor(review.sku);
-const prompt = buildReviewPrompt(review, promptTemplate);
+const maxTokens = parseInt(field('geminiMaxTokens')) || 200;
+const prompt = await composePrompt(review,false,cfg.provider);
 
 try {
 const fullText = await dispatchAIGenerate(cfg, maxTokens, prompt, `Генерация AI (отзыв, ${cfg.provider})`, { review_id: reviewId.substring(0, 8) });
@@ -2718,10 +2752,8 @@ showToast('Превышен дневной лимит 500 запросов', 'er
 return;
 }
 
-const promptTemplate = localStorage.getItem('gemini_prompt_questions') || 'Ты — помощник продавца на Ozon.';
-const maxTokens = parseInt(localStorage.getItem('gemini_max_tokens')) || 200;
-await productFor(question.sku);
-const prompt = buildQuestionPrompt(question, promptTemplate);
+const maxTokens = parseInt(field('geminiMaxTokens')) || 200;
+const prompt = await composePrompt(question,true,cfg.provider);
 
 try {
 const fullText = await dispatchAIGenerate(cfg, maxTokens, prompt, `Генерация AI (вопрос, ${cfg.provider})`, { question_id: questionId.substring(0, 8) });
@@ -3294,9 +3326,7 @@ if (display) display.textContent = count;
 }
 
 async function runGeminiGeneration(selectedItems, isReviews) {
-const promptTemplate = isReviews ? 
-document.getElementById('geminiPromptTemplate').value.trim() : 
-document.getElementById('geminiPromptQuestions').value.trim();
+
 
 state.isGenerating = true;
 state.isGenerationCancelled = false;
@@ -3340,9 +3370,9 @@ updateGeminiProgress(completed + errors, itemsToProcess.length, `Обработ�
 
 let response;
 if (isReviews) {
-response = await generateSingleReviewWithAI(item, promptTemplate);
+response = await generateSingleReviewWithAI(item);
 } else {
-response = await generateSingleQuestionWithAI(item, promptTemplate);
+response = await generateSingleQuestionWithAI(item);
 }
 item.response = response;
 completed++;
@@ -3380,19 +3410,17 @@ addLog('info', 'Генерация завершена (ожидает ручно
 updateDailyCounterDisplay();
 }
 
-async function generateSingleReviewWithAI(review, promptTemplate) {
+async function generateSingleReviewWithAI(review) {
 const cfg = getActiveProviderConfigFromDOM();
 const maxTokens = parseInt(document.getElementById('geminiMaxTokens').value) || 200;
-await productFor(review.sku);
-const prompt = buildReviewPrompt(review, promptTemplate);
+const prompt = await composePrompt(review,false,cfg.provider);
 return dispatchAIGenerate(cfg, maxTokens, prompt, `Запрос к AI (отзыв, ${cfg.provider})`, { model: cfg.model, review_id: review.id.substring(0, 8) });
 }
 
-async function generateSingleQuestionWithAI(question, promptTemplate) {
+async function generateSingleQuestionWithAI(question) {
 const cfg = getActiveProviderConfigFromDOM();
 const maxTokens = parseInt(document.getElementById('geminiMaxTokens').value) || 200;
-await productFor(question.sku);
-const prompt = buildQuestionPrompt(question, promptTemplate);
+const prompt = await composePrompt(question,true,cfg.provider);
 return dispatchAIGenerate(cfg, maxTokens, prompt, `Запрос к AI (вопрос, ${cfg.provider})`, { model: cfg.model, question_id: question.id.substring(0, 8) });
 }
 
