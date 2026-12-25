@@ -1007,6 +1007,7 @@ body.dark #ratingTrigger.open{border-color:var(--ozon-amber)!important}
 </div>
 
 <script>
+const DEFAULT_GEMINI_MODEL = 'gemini-3.1-flash-lite';
 let state = {
 reviews: [],
 questions: [],
@@ -2771,7 +2772,7 @@ function getActiveProviderConfigFromStorage() {
 if (state.aiProvider === 'gigachat') {
 return { provider: 'gigachat', authKey: field('gigachatAuthKey'), scope: field('gigachatScope'), model: document.getElementById('gigachatModel').value };
 }
-return { provider: 'gemini', apiKey: localStorage.getItem('gemini_apiKey'), model: localStorage.getItem('gemini_model') || 'gemini-1.5-flash-latest' };
+return { provider: 'gemini', apiKey: localStorage.getItem('gemini_apiKey'), model: localStorage.getItem('gemini_model') || DEFAULT_GEMINI_MODEL };
 }
 
 function getActiveProviderConfigFromDOM() {
@@ -3556,7 +3557,7 @@ const modelId = m.name.replace('models/', '');
 const option = document.createElement('option');
 option.value = modelId;
 option.textContent = m.displayName || modelId;
-if (modelId.includes('gemini-1.5-flash')) option.selected = true;
+option.selected = modelId === DEFAULT_GEMINI_MODEL;
 select.appendChild(option);
 });
 showToast(`Найдено моделей: ${supportedModels.length}`, 'success');
