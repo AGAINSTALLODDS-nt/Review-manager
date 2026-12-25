@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ozon Reviews AI Manager v.0.31</title>
+    <title>Ozon Reviews AI Manager v.0.33</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web@latest"></script>
@@ -217,65 +217,165 @@
         .provider-inactive { opacity: 0.55; }
         .provider-inactive input:not(#providerCheckGemini):not(#providerCheckGigachat),
         .provider-inactive select, .provider-inactive textarea, .provider-inactive button { pointer-events: none; }
+/* Review Manager 0.33 */
+.hidden{display:none!important}
+.rm{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:clamp(12px,1.35vw,26px) clamp(12px,2.1vw,40px) 12px}
+.rm-head,.rm-tabs,.rm-foot,.tools,.filters,.filters>div,.empty-prompt,.more{display:flex;align-items:center}
+.rm-head{flex-wrap:wrap;gap:12px 22px;margin-bottom:clamp(14px,2.6vh,26px)}
+.rm-head h1{font-size:clamp(20px,1.38vw,26px);line-height:1.28}
+.rm-head p{font-size:clamp(13px,.83vw,16px);color:var(--ozon-text-muted)}
+.rm-head .btn,.rm-foot .btn,.tools .btn,.empty-prompt .btn,.rm-tabs .btn{min-height:38px;white-space:nowrap;justify-content:center;font-size:clamp(14px,.81vw,16px)}
+.rm-tabs{border-bottom:1px solid var(--ozon-border);padding-bottom:8px;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.rm-tabs>div{margin-left:auto}
+.rm-tabs .tab-btn{font-size:clamp(15px,.93vw,18px)}
+.tools{flex-wrap:wrap;gap:10px 16px;padding:12px 16px;border-radius:9px;margin-bottom:16px;justify-content:space-between}
+.filters{gap:9px 14px;flex-wrap:wrap;max-width:100%;font-size:13px}
+.filters>div{gap:7px;min-width:0}
+.filters label,#statsDisplay,.empty-prompt{color:var(--ozon-text-muted);font-size:13px}
+.filters input,.filters select,#ratingTrigger{font-size:13px;line-height:1.35;height:31px;border:1px solid var(--ozon-border);border-radius:5px;background:#f8fafc;padding:4px 7px;min-width:0;width:auto;color:var(--ozon-text)}
+.filters input:focus,.filters select:focus,.rm button:focus-visible{outline:2px solid var(--ozon-blue);outline-offset:1px}
+#searchQuestionSku{width:clamp(235px,15vw,300px)}
+#searchSku{width:106px}
+#sortQuestionDate{width:136px}
+#questionFilters{column-gap:24px}
+.filters>button{color:var(--ozon-blue);font-size:13px;min-height:31px;white-space:nowrap}
+.filters>button:hover{text-decoration:underline}
+#statsDisplay{text-align:center;justify-content:center;flex:1 1 270px;line-height:1.4}
+.tools>div:last-child{margin-left:auto;flex-wrap:wrap}
+.workspace{display:flex;flex-direction:column;flex:1 0 auto;min-width:0}
+.table-space{position:relative;flex:1 0 235px}
+.table-space .table-wrapper{position:absolute;inset:0;max-height:none;overscroll-behavior:contain}
+.table-space .loading-overlay{z-index:60}
+.table-space table{min-width:1260px}
+.table-space #reviewsTable{min-width:1380px}
+.table-space th{font-size:clamp(13px,.76vw,15px)}
+.empty-prompt{position:absolute;inset:0 0 auto;top:clamp(88px,15vh,145px);justify-content:center;gap:12px;font-size:16px;pointer-events:none;z-index:4}
+.empty-prompt button{pointer-events:auto}
+.more{justify-content:center}
+.more button{margin-top:8px}
+.rm-foot{order:10;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+.rm-foot select{font-size:14px}
+@media(min-width:1650px){
+.rm-tabs{margin-bottom:18px}
+.tools{padding:14px 18px;margin-bottom:18px}
+#questionFilters label,#questionFilters select,#questionFilters input,#statsDisplay{font-size:14px}
+#questionFilters select{min-width:143px}
+.rm-head .btn,.rm-foot .btn,.tools .btn,.empty-prompt .btn{min-height:41px}
+}
+@media(max-width:1550px){
+#reviewFilters{width:100%;justify-content:space-between}
+#statsDisplay{justify-content:flex-start;text-align:left}
+.tools{padding:9px 12px}
+}
+@media(max-width:1280px){
+#questionFilters{width:100%;justify-content:space-between;column-gap:12px}
+#reviewFilters{justify-content:flex-start}
+.rm-head{margin-bottom:12px}
+.tools,.rm-tabs{margin-bottom:10px}
+}
+@media(max-width:860px){
+.rm-head p{display:none}
+.rm-head{justify-content:space-between;gap:8px}
+.filters,.tools #questionFilters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px}
+.filters>div{flex-direction:column;align-items:stretch;gap:2px}
+.filters input,.filters select,#searchSku,#searchQuestionSku,#sortQuestionDate,#ratingTrigger{width:100%;height:35px}
+.filters label{font-size:12px}
+#questionFilters .query{grid-column:1/-1;grid-row:2}
+.filters>button{grid-column:1/-1;padding:2px 6px;background:var(--ozon-blue-light);border-radius:5px}
+#ratingTrigger{justify-content:space-between}
+#ratingDropdown{max-height:210px;overflow:auto}
+.tools{gap:8px}
+.rm-tabs{gap:6px}
+.rm-tabs .btn{font-size:13px;padding:6px 10px}
+.rm-tabs .tab-btn{padding:7px 10px}
+}
+@media(max-width:680px){
+.rm{padding:10px}
+.rm-head h1{font-size:clamp(16px,4.7vw,21px)}
+.rm-head .btn{min-height:32px;font-size:13px;padding:5px 10px}
+.rm-tabs>div .btn{font-size:0;gap:0;min-height:34px}
+.rm-tabs>div .btn i{font-size:18px;margin:0}
+.tools>div:last-child,#exchange{width:100%;gap:6px}
+.tools .btn,.rm-foot .btn{flex:1 1 auto;padding:7px 8px;font-size:13px}
+.tools #statsDisplay{justify-content:center;font-size:12px;text-align:center}
+.empty-prompt span{display:none}
+.rm-foot{flex-wrap:nowrap;gap:6px}
+.rm-foot>button{min-width:36px}
+#themeToggleLabel{display:none}
+.rm-foot>button i{font-size:18px;margin:0}
+#exchange{flex:1;min-width:0;flex-wrap:wrap}
+.group-btn{flex:1}
+.group-btn select{padding:0 2px;font-size:12px}
+.group-btn button i{display:none}
+}
+@media(max-width:480px){
+.tools .btn{padding:7px 5px}
+.rm-tabs>div .btn{width:36px}
+.rm-tabs .tab-btn{font-size:14px}
+}
+.table-space .table-wrapper{top:0;left:0;right:0;bottom:0}
+.empty-prompt{left:0;right:0}
+@media(min-width:861px) and (max-width:1710px){
+#reviewFilters{width:100%;justify-content:space-between}
+}
+@media(max-width:860px){
+.filters>button{justify-self:stretch}
+.filters>div{gap:0}
+.filters label{line-height:16px}
+.filters{row-gap:5px}
+.tools .btn{min-height:35px}
+}
+@media(max-width:680px){
+.rm-head>div:last-child{width:100%}
+.rm-head .btn{flex:1}
+.rm-tabs .tab-btn{flex:1;justify-content:center}
+.tools>div:last-child{flex-wrap:nowrap}
+.tools .btn{font-size:12px;padding:7px 4px;line-height:1.3}
+.tools .btn i{margin-right:4px}
+.empty-prompt{top:90px}
+}
+@media(max-width:360px){.tools .btn i{display:none}}
+
+#sortDate{font:inherit;white-space:nowrap;cursor:pointer}
+#reviewDateArrow{color:var(--ozon-text-muted);font-size:12px}
+#sortDate:hover,#sortDate:hover span{color:var(--ozon-blue)}
+@media(min-width:1720px){
+#reviewFilters label,#reviewFilters select,#reviewFilters input,#reviewFilters #ratingTrigger{font-size:14px}
+#filterStatus{width:clamp(145px,7.86vw,155px)}
+#searchSku{width:clamp(106px,6.56vw,128px)}
+#ratingTrigger{min-width:100px;justify-content:space-between}
+#sortHasText{width:clamp(110px,7.5vw,150px)}
+#filterHasMedia{width:clamp(110px,8.35vw,160px)}
+#reviewFilters{gap:14px}
+}
+@media(min-width:861px) and (max-width:1710px){
+#reviewFilters{width:auto;justify-content:flex-start;column-gap:11px}
+}
+@media(min-width:861px) and (max-width:1480px){
+#reviewFilters{width:100%;justify-content:space-between}
+}
+@media(max-width:860px){
+#reviewFilters>div:last-child{grid-column:1/-1}
+}
     </style>
 </head>
 <body class="min-h-screen">
-<div class="max-w-[98%] mx-auto px-4 py-6">
-<header class="relative z-50 flex flex-col lg:flex-row items-start lg:items-center justify-between mb-6 gap-4">
+
+<div class="rm">
+<header class="rm-head">
 <div>
 <h1 class="brand-title text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 flex items-center">
-<i class="ph ph-chat-circle-text mr-2"></i>Ozon Reviews AI Manager v.0.31
+<i class="ph ph-chat-circle-text mr-2"></i>Ozon Reviews AI Manager v.0.33
 </h1>
 <p class="text-slate-400 text-sm mt-1">Управление отзывами и вопросами с AI-генерацией ответов</p>
 </div>
-<div class="flex gap-2 flex-wrap items-center">
 <div class="flex gap-2 items-center" title="Навигация">
-<button onclick="toggleTheme()" class="btn px-4 py-2 glass rounded-lg text-sm flex items-center hover:bg-slate-100 transition" title="Переключить тему">
-<i class="ph ph-moon mr-2" id="themeToggleIcon"></i> <span id="themeToggleLabel">Тёмная тема</span>
-</button>
 <button onclick="switchTab('settings')" class="btn px-4 py-2 glass rounded-lg text-sm flex items-center hover:bg-slate-100 transition">
 <i class="ph ph-gear mr-2"></i> Настройки
 </button>
 <button onclick="switchTab('templates')" class="btn px-4 py-2 glass rounded-lg text-sm flex items-center hover:bg-slate-100 transition">
 <i class="ph ph-files mr-2"></i> Шаблоны
 </button>
-</div>
-<div class="header-divider hidden md:block"></div>
-<div class="flex gap-2 items-center" title="Импорт / экспорт данных">
-<div class="group-btn">
-<select id="exportFormat" class="format-select">
-<option value="json">JSON</option>
-<option value="excel">Excel</option>
-<option value="csv">CSV</option>
-</select>
-<button onclick="exportData()" class="btn btn-success px-4 py-2 rounded-r-lg text-white text-sm font-medium flex items-center border-l border-slate-300 hover:brightness-95 transition" id="btnExport" disabled>
-<i class="ph ph-download-simple mr-2"></i> Экспорт
-</button>
-</div>
-<div class="group-btn">
-<select id="importFormat" class="format-select">
-<option value="json">JSON</option>
-<option value="excel">Excel</option>
-<option value="csv">CSV</option>
-</select>
-<button onclick="document.getElementById('importFile').click()" class="btn btn-warning px-4 py-2 rounded-r-lg text-white text-sm font-medium flex items-center border-l border-slate-300 hover:brightness-95 transition" id="btnImport" disabled>
-<i class="ph ph-upload-simple mr-2"></i> Импорт
-</button>
-</div>
-<input type="file" id="importFile" accept=".json,.xlsx,.xls,.csv" class="hidden" onchange="importData(this)">
-</div>
-<div class="header-divider hidden md:block"></div>
-<div class="flex gap-2 items-center" title="Работа с выбранными строками">
-<button onclick="generateWithAI()" id="btnAI" class="btn btn-gemini px-4 py-2 rounded-lg text-white text-sm font-medium flex items-center" disabled title="Сгенерировать ответы AI для выбранных строк">
-<i class="ph ph-sparkle mr-2"></i> AI
-</button>
-<button onclick="sendResponses()" class="btn btn-primary px-4 py-2 rounded-lg text-white text-sm font-medium flex items-center" id="btnSend" disabled title="Отправить ответы для выбранных строк на Ozon">
-<i class="ph ph-paper-plane-right mr-2"></i> Отправить
-</button>
-<button onclick="cancelSending()" class="btn btn-danger px-4 py-2 rounded-lg text-white text-sm font-medium flex items-center hidden" id="btnCancel" title="Остановить текущую отправку">
-<i class="ph ph-x mr-2"></i> Отмена
-</button>
-</div>
 </div>
 </header>
 
@@ -302,38 +402,25 @@
 <p class="text-xs text-slate-500 mt-1" id="aiStatusDetail">Можно продолжать работу — таблица и отправка ответов доступны.</p>
 </div>
 
-<div class="flex gap-4 mb-4 border-b border-slate-300 pb-2">
-<div class="tab-btn active" onclick="switchTab('reviews')" id="tabBtnReviews"><i class="ph ph-star"></i> Отзывы</div>
-<div class="tab-btn" onclick="switchTab('questions')" id="tabBtnQuestions"><i class="ph ph-question"></i> Вопросы</div>
-<div class="flex-1"></div>
-<span id="statsDisplay" class="text-xs text-slate-400 flex items-center">Загружено: 0 | Выбрано: 0</span>
-</div>
 
-<!-- TAB REVIEWS -->
-<div id="tabReviews" class="fade-in">
-<div id="errorBanner" class="hidden error-banner">
-<span id="errorText">Ошибка загрузки</span>
-<button onclick="document.getElementById('errorBanner').classList.add('hidden')" class="text-xs underline hover:text-red-800">Скрыть</button>
-</div>
+<nav class="rm-tabs" aria-label="Разделы"><button class="tab-btn active" onclick="switchTab('reviews')" id="tabBtnReviews"><i class="ph ph-star"></i> Отзывы</button>
+<button class="tab-btn" onclick="switchTab('questions')" id="tabBtnQuestions"><i class="ph ph-question"></i> Вопросы</button>
 
-<div class="glass rounded-lg p-3 mb-4 flex flex-wrap gap-3 items-center">
-<button onclick="fetchReviews()" id="btnFetch" class="btn btn-primary px-4 py-2 rounded-lg text-white text-sm font-medium flex items-center">
-<i class="ph ph-arrow-clockwise mr-2"></i> Загрузить отзывы
-</button>
-<div class="flex-1"></div>
-<div class="flex items-center gap-2">
-<label class="text-xs text-slate-400">Статус:</label>
+<div id="reloadReviews"></div><div id="reloadQuestions"></div></nav>
+<section id="toolbar" class="glass tools" aria-label="Фильтры и действия">
+<div id="reviewFilters" class="filters"><div class="flex items-center gap-2">
+<label for="filterStatus">Статус:</label>
 <select id="filterStatus" class="bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs focus:border-blue-500 outline-none" onchange="applyFilters()" title="Статус учитывается и при следующей загрузке — так вы не тянете лишние данные">
-<option value="ALL" selected>Все</option>
-<option value="NEW">Новые</option>
+<option value="ALL">Все</option>
+<option value="NEW" selected>Новые</option>
 <option value="VIEWED">Просмотренные</option>
 <option value="PROCESSED">Обработанные</option>
 <option value="UNPROCESSED">Необработанные</option>
 </select>
 </div>
 <div class="flex items-center gap-2">
-<label class="text-xs text-slate-400">Ozon ID:</label>
-<input type="text" id="searchSku" placeholder="Точный ID" title="При загрузке укажите полный Ozon ID" class="bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs focus:border-blue-500 outline-none w-28" oninput="applyFiltersDebounced()">
+<label for="searchSku">Ozon ID:</label>
+<input type="text" id="searchSku" inputmode="numeric" placeholder="Точный ID" title="При загрузке укажите полный Ozon ID" class="bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs focus:border-blue-500 outline-none w-28" oninput="applyFiltersDebounced()">
 </div>
 <div class="flex items-center gap-2">
 <label class="text-xs text-slate-400">Оценка:</label>
@@ -373,31 +460,73 @@
 </div>
 </div>
 <div class="flex items-center gap-2">
-<label class="text-xs text-slate-400">Текст:</label>
+<label for="sortHasText">Текст:</label>
 <select id="sortHasText" class="bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs focus:border-blue-500 outline-none w-32" onchange="applyFilters()">
 <option value="all">Все</option>
-<option value="has">Есть текст</option>
+<option value="has" selected>Есть текст</option>
 <option value="no">Без текста</option>
 </select>
 </div>
 <div class="flex items-center gap-2">
-<label class="text-xs text-slate-400">Медиа:</label>
+<label for="filterHasMedia">Медиа:</label>
 <select id="filterHasMedia" class="bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs focus:border-blue-500 outline-none w-36" onchange="applyFilters()" title="Фильтр по наличию фото/видео в отзыве Ozon">
 <option value="all">Все</option>
 <option value="has">С медиа</option>
 <option value="no">Без медиа</option>
 </select>
 </div>
+
+</div>
+<div id="questionFilters" class="filters hidden"><div class="flex items-center gap-2">
+<label for="filterQuestionStatus">Статус:</label>
+<select id="filterQuestionStatus" class="bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs focus:border-blue-500 outline-none" onchange="applyQuestionFilters()" title="Статус учитывается и при следующей загрузке — так вы не тянете лишние данные">
+<option value="ALL">Все</option>
+<option value="NEW" selected>Новые</option>
+<option value="VIEWED">Просмотренные</option>
+<option value="PROCESSED">Обработанные</option>
+<option value="UNPROCESSED">Необработанные</option>
+</select>
+</div>
+
+<div class="query"><label for="searchQuestionSku">Поиск:</label>
+<input id="searchQuestionSku" type="search" placeholder="SKU / Артикул / Название товара"
+ title="Цифры — поиск по SKU. Для числового артикула введите арт:123. Для поиска по названию введите текст."
+ oninput="applyQuestionFiltersDebounced()" onkeydown="if(event.key==='Enter')applyQuestionFilters()"></div>
 <div class="flex items-center gap-2">
-<label class="text-xs text-slate-400">Дата:</label>
-<select id="sortDate" class="bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs focus:border-blue-500 outline-none w-32" onchange="applyFilters()">
+<label for="sortQuestionDate">По дате:</label>
+<select id="sortQuestionDate" class="bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs focus:border-blue-500 outline-none w-32" onchange="applyQuestionFilters()">
 <option value="desc">Новые</option>
 <option value="asc">Старые</option>
 </select>
 </div>
-<button onclick="applyFilters()" class="text-xs text-blue-400 hover:text-blue-300"><i class="ph ph-funnel"></i> Применить</button>
+<button onclick="applyQuestionFilters()" class="text-xs text-blue-400 hover:text-blue-300"><i class="ph ph-funnel"></i> Применить</button>
+</div>
+<span id="statsDisplay" class="text-xs text-slate-400 flex items-center">Загружено: 0 | Выбрано: 0</span>
+<div class="flex gap-2 items-center" title="Работа с выбранными строками">
+<button onclick="generateWithAI()" id="btnAI" class="btn btn-gemini px-4 py-2 rounded-lg text-white text-sm font-medium flex items-center" disabled title="Сгенерировать ответы AI для выбранных строк">
+<i class="ph ph-sparkle mr-2"></i> AI
+</button>
+<button onclick="sendResponses()" class="btn btn-primary px-4 py-2 rounded-lg text-white text-sm font-medium flex items-center" id="btnSend" disabled title="Отправить ответы для выбранных строк на Ozon">
+<i class="ph ph-paper-plane-right mr-2"></i> Отправить
+</button>
+<button onclick="cancelSending()" class="btn btn-danger px-4 py-2 rounded-lg text-white text-sm font-medium flex items-center hidden" id="btnCancel" title="Остановить текущую отправку">
+<i class="ph ph-x mr-2"></i> Отмена
+</button>
+</div>
+</section>
+<!-- TAB REVIEWS -->
+<div id="tabReviews" class="workspace">
+<div id="errorBanner" class="hidden error-banner">
+<span id="errorText">Ошибка загрузки</span>
+<button onclick="document.getElementById('errorBanner').classList.add('hidden')" class="text-xs underline hover:text-red-800">Скрыть</button>
 </div>
 
+
+<div class="table-space">
+<div class="empty-prompt" id="startReviews"><span>Нажмите</span><button onclick="fetchReviews()" id="btnFetch" title="Загрузить отзывы" class="btn btn-primary px-4 py-2 rounded-lg text-white text-sm font-medium flex items-center">
+<i class="ph ph-arrow-clockwise mr-2"></i> Загрузить отзывы
+</button>
+<span>для начала</span></div>
 <div class="table-wrapper glass rounded-lg relative">
 <div id="tableLoading" class="loading-overlay hidden">
 <div class="text-center">
@@ -422,10 +551,12 @@
 </div>
 </div>
 </th>
-<th style="width: 70px;">Дата</th>
-<th style="width: 60px;">Ozon ID</th>
-<th style="width: 45px;">Оценка</th>
-<th style="width: 80px;">Фото товара</th>
+<th id="reviewDateHead" style="width: 80px;" aria-sort="descending">
+<button type="button" value="desc" id="sortDate" onclick="toggleReviewDate()" title="Сначала новые. Нажмите, чтобы показать старые">Дата <span aria-hidden="true" id="reviewDateArrow">↓</span></button>
+</th>
+<th style="width: 94px;">Ozon ID</th>
+<th style="width: 76px;">Оценка</th>
+<th style="width: 110px;">Фото товара</th>
 <th style="width: 250px;">Товар</th>
 <th style="width: 100px;">Статус</th>
 <th style="width: 220px;">Текст отзыва</th>
@@ -434,61 +565,29 @@
 </tr>
 </thead>
 <tbody id="reviewsBody">
-<tr><td colspan="10" class="text-center text-slate-500 py-10">Нажмите «Загрузить отзывы» для начала</td></tr>
 </tbody>
 </table>
 </div>
-<div class="flex justify-center mt-4">
+</div>
+<div class="more">
 <button onclick="fetchReviews(true)" id="btnLoadMore" class="btn px-4 py-2 glass rounded-lg text-sm hidden hover:bg-slate-100">
 <i class="ph ph-arrow-down mr-2"></i> Загрузить ещё
 </button>
 </div>
 </div>
-
 <!-- TAB QUESTIONS -->
-<div id="tabQuestions" class="hidden fade-in">
+<div id="tabQuestions" class="hidden workspace">
 <div id="errorBannerQuestions" class="hidden error-banner">
 <span id="errorTextQuestions">Ошибка загрузки</span>
 <button onclick="document.getElementById('errorBannerQuestions').classList.add('hidden')" class="text-xs underline hover:text-red-800">Скрыть</button>
 </div>
 
-<div class="glass rounded-lg p-3 mb-4 flex flex-wrap gap-3 items-center">
-<button onclick="fetchQuestions()" id="btnFetchQuestions" class="btn btn-primary px-4 py-2 rounded-lg text-white text-sm font-medium flex items-center">
+
+<div class="table-space">
+<div class="empty-prompt" id="startQuestions"><span>Нажмите</span><button onclick="fetchQuestions()" id="btnFetchQuestions" title="Загрузить вопросы" class="btn btn-primary px-4 py-2 rounded-lg text-white text-sm font-medium flex items-center">
 <i class="ph ph-arrow-clockwise mr-2"></i> Загрузить вопросы
 </button>
-<div class="flex-1"></div>
-<div class="flex items-center gap-2">
-<label class="text-xs text-slate-400">Статус:</label>
-<select id="filterQuestionStatus" class="bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs focus:border-blue-500 outline-none" onchange="applyQuestionFilters()" title="Статус учитывается и при следующей загрузке — так вы не тянете лишние данные">
-<option value="ALL" selected>Все</option>
-<option value="NEW">Новые</option>
-<option value="VIEWED">Просмотренные</option>
-<option value="PROCESSED">Обработанные</option>
-<option value="UNPROCESSED">Необработанные</option>
-</select>
-</div>
-<div class="flex items-center gap-2">
-<label class="text-xs text-slate-400">Ozon ID:</label>
-<input type="text" id="searchQuestionSku" placeholder="SKU" class="bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs focus:border-blue-500 outline-none w-28" oninput="applyQuestionFiltersDebounced()">
-</div>
-<div class="flex items-center gap-2">
-<label class="text-xs text-slate-400">Артикул:</label>
-<input type="text" id="searchQuestionOfferId" placeholder="Артикул" class="bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs focus:border-blue-500 outline-none w-28" oninput="applyQuestionFiltersDebounced()">
-</div>
-<div class="flex items-center gap-2">
-<label class="text-xs text-slate-400">Название:</label>
-<input type="text" id="searchQuestionName" placeholder="Название товара" class="bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs focus:border-blue-500 outline-none w-40" oninput="applyQuestionFiltersDebounced()">
-</div>
-<div class="flex items-center gap-2">
-<label class="text-xs text-slate-400">Дата:</label>
-<select id="sortQuestionDate" class="bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs focus:border-blue-500 outline-none w-32" onchange="applyQuestionFilters()">
-<option value="desc">Новые</option>
-<option value="asc">Старые</option>
-</select>
-</div>
-<button onclick="applyQuestionFilters()" class="text-xs text-blue-400 hover:text-blue-300"><i class="ph ph-funnel"></i> Применить</button>
-</div>
-
+<span>для начала</span></div>
 <div class="table-wrapper glass rounded-lg relative">
 <div id="tableLoadingQuestions" class="loading-overlay hidden">
 <div class="text-center">
@@ -514,8 +613,8 @@
 </div>
 </th>
 <th style="width: 70px;">Дата</th>
-<th style="width: 60px;">Ozon ID</th>
-<th style="width: 80px;">Фото товара</th>
+<th style="width: 94px;">Ozon ID</th>
+<th style="width: 110px;">Фото товара</th>
 <th style="width: 250px;">Товар</th>
 <th style="width: 100px;">Автор</th>
 <th style="width: 100px;">Статус</th>
@@ -524,16 +623,43 @@
 </tr>
 </thead>
 <tbody id="questionsBody">
-<tr><td colspan="9" class="text-center text-slate-500 py-10">Нажмите «Загрузить вопросы» для начала</td></tr>
 </tbody>
 </table>
 </div>
-<div class="flex justify-center mt-4">
+</div>
+<div class="more">
 <button onclick="fetchQuestions(true)" id="btnLoadMoreQuestions" class="btn px-4 py-2 glass rounded-lg text-sm hidden hover:bg-slate-100">
 <i class="ph ph-arrow-down mr-2"></i> Загрузить ещё
 </button>
 </div>
 </div>
+<footer class="rm-foot"><button onclick="toggleTheme()" class="btn px-4 py-2 glass rounded-lg text-sm flex items-center hover:bg-slate-100 transition" title="Переключить тему">
+<i class="ph ph-moon mr-2" id="themeToggleIcon"></i> <span id="themeToggleLabel">Тёмная тема</span>
+</button>
+<div id="exchange" class="flex gap-2 items-center" title="Импорт / экспорт данных">
+<div class="group-btn">
+<select id="exportFormat" aria-label="Формат экспорта" class="format-select">
+<option value="json">JSON</option>
+<option value="excel">Excel</option>
+<option value="csv">CSV</option>
+</select>
+<button onclick="exportData()" class="btn btn-success px-4 py-2 rounded-r-lg text-white text-sm font-medium flex items-center border-l border-slate-300 hover:brightness-95 transition" id="btnExport" disabled>
+<i class="ph ph-download-simple mr-2"></i> Экспорт
+</button>
+</div>
+<div class="group-btn">
+<select id="importFormat" aria-label="Формат импорта" class="format-select">
+<option value="json">JSON</option>
+<option value="excel">Excel</option>
+<option value="csv">CSV</option>
+</select>
+<button onclick="document.getElementById('importFile').click()" class="btn btn-warning px-4 py-2 rounded-r-lg text-white text-sm font-medium flex items-center border-l border-slate-300 hover:brightness-95 transition" id="btnImport" disabled>
+<i class="ph ph-upload-simple mr-2"></i> Импорт
+</button>
+</div>
+<input type="file" id="importFile" accept=".json,.xlsx,.xls,.csv" class="hidden" onchange="importData(this)">
+</div>
+</footer>
 
 <!-- TAB TEMPLATES -->
 <div id="tabTemplates" class="hidden fade-in">
@@ -624,26 +750,12 @@
 </h3>
 <div class="space-y-3">
 <div>
-<label class="text-xs text-slate-400 block mb-1">Ключ авторизации (Base64 Client ID:Client Secret)</label>
-<input type="password" id="gigachatAuthKey" class="w-full bg-slate-50 border border-slate-300 rounded px-3 py-2 text-sm focus:border-blue-500 outline-none transition" placeholder="Из личного кабинета GigaChat API, или соберите ниже из Client ID + Client Secret">
-<details class="mt-2">
-<summary class="text-[10px] text-blue-600 hover:text-blue-700 cursor-pointer">Нет готового ключа? Собрать из Client ID + Client Secret</summary>
-<div class="grid grid-cols-2 gap-2 mt-2">
-<input type="text" id="gigachatClientId" class="bg-slate-50 border border-slate-300 rounded px-3 py-2 text-sm focus:border-blue-500 outline-none transition" placeholder="Client ID">
-<input type="password" id="gigachatClientSecret" class="bg-slate-50 border border-slate-300 rounded px-3 py-2 text-sm focus:border-blue-500 outline-none transition" placeholder="Client Secret">
+<label class="text-xs">URL вашей функции Yandex Cloud<input type="url" id="gigaEndpoint" class="block border rounded p-2 w-full" placeholder="https://functions.yandexcloud.net/..."></label>
+<label class="text-xs">Пароль функции (APP_PASSWORD)<input type="password" id="gigachatAuthKey" autocomplete="off" oninput="updateStats()" class="block border rounded p-2 w-full"></label>
+<p class="text-xs">Ключ Сбера хранится в облаке. Пароль действует в этой вкладке до перезагрузки. Тексты для генерации передаются вашей функции и Сберу.</p>
+<input type="hidden" id="gigachatScope" value="server">
 </div>
-<button onclick="buildGigaChatAuthKey()" type="button" class="text-[10px] text-blue-600 hover:text-blue-700 underline mt-1">Закодировать в ключ авторизации</button>
-</details>
-</div>
-<div class="grid grid-cols-2 gap-2">
-<div>
-<label class="text-xs text-slate-400 block mb-1">Scope</label>
-<select id="gigachatScope" class="w-full bg-slate-50 border border-slate-300 rounded px-3 py-2 text-sm focus:border-blue-500 outline-none transition">
-<option value="GIGACHAT_API_PERS">Физлицо (PERS)</option>
-<option value="GIGACHAT_API_B2B">ИП/юрлицо, пакет (B2B)</option>
-<option value="GIGACHAT_API_CORP">ИП/юрлицо, pay-as-you-go (CORP)</option>
-</select>
-</div>
+<div class="grid grid-cols-1 gap-2">
 <div>
 <label class="text-xs text-slate-400 block mb-1">Модель</label>
 <div class="flex gap-2">
@@ -662,11 +774,6 @@
 </div>
 </div>
 </div>
-<div>
-<label class="text-xs text-slate-400 block mb-1">CORS Proxy</label>
-<input type="text" id="gigachatCorsProxy" class="w-full bg-slate-50 border border-slate-300 rounded px-3 py-2 text-sm focus:border-blue-500 outline-none transition" placeholder="https://corsproxy.io/?">
-<p class="text-[10px] text-slate-500 mt-1">Если GigaChat не отдаёт CORS-заголовки для запросов из браузера, может понадобиться CORS-прокси — как и для Ozon.</p>
-</div>
 <p class="text-[10px] text-slate-500">Промпты и лимит токенов — общие для Gemini и GigaChat, см. поля ниже в карточке Gemini.</p>
 <div class="p-2 bg-slate-50/50 rounded border border-slate-300">
 <div class="flex items-center justify-between mb-1">
@@ -676,7 +783,7 @@
 <div id="gigachatBalanceDisplay" class="text-[10px] text-slate-500">Не проверялось в этой сессии. Лимиты Freemium делятся по тиру модели (Lite/Pro/Max/Ultra) и обновляются раз в 12 месяцев — RPM-лимитов у GigaChat нет, только общий бюджет токенов.</div>
 </div>
 <div class="pt-2 flex gap-2">
-<button onclick="testGigaChatConnection()" class="btn px-4 py-2 rounded text-white text-sm" style="background: #0d6efd;">
+<span id="gigaResult" role="status" class="text-sm"></span><button onclick="testGigaChatConnection()" class="btn px-4 py-2 rounded text-white text-sm" style="background: #0d6efd;">
 <i class="ph ph-plugs mr-1"></i> Тест GigaChat
 </button>
 </div>
@@ -913,7 +1020,7 @@ if (e.key === 'ArrowRight') showReviewPhoto(1);
 }
 });
 
-addLog('info', 'Приложение запущено', { version: 'v.0.31 - Remove Cloudflare Worker guidance, add Client ID/Secret to auth-key encoder' });
+addLog('info', 'Приложение запущено', { version: 'v.0.33 - Remove Cloudflare Worker guidance, add Client ID/Secret to auth-key encoder' });
 });
 
 function resetDailyCounter() {
@@ -935,13 +1042,9 @@ document.getElementById('geminiPromptTemplate').value = localStorage.getItem('ge
 document.getElementById('geminiPromptQuestions').value = localStorage.getItem('gemini_prompt_questions') || 'Ты — помощник продавца на Ozon. Ответь на вопрос покупателя о товаре вежливо, профессионально и информативно. Всегда упоминай конкретный товар. Ответ должен быть на русском языке, длиной не более 2-3 предложений. Никогда не используй символ —.';
 document.getElementById('maxPages').value = localStorage.getItem('max_pages') || '5';
 
-document.getElementById('gigachatAuthKey').value = localStorage.getItem('gigachat_authKey') || '';
-document.getElementById('gigachatScope').value = localStorage.getItem('gigachat_scope') || 'GIGACHAT_API_PERS';
-document.getElementById('gigachatModel').value = localStorage.getItem('gigachat_model') || 'GigaChat';
-document.getElementById('gigachatCorsProxy').value = localStorage.getItem('gigachat_corsProxy') || '';
-
-setAIProvider(localStorage.getItem('ai_provider') || 'gemini', false);
-
+document.getElementById('gigaEndpoint').value = localStorage.getItem('gigaEndpoint') || '';
+document.getElementById('gigachatModel').value = localStorage.getItem('gigachat_model') || 'GigaChat-2';
+setAIProvider(localStorage.getItem('ai_provider') || 'gigachat', false);
 const savedSlowMode = localStorage.getItem('slow_mode');
 state.slowMode = savedSlowMode !== 'false';
 document.getElementById('slowModeToggle').checked = state.slowMode;
@@ -960,10 +1063,8 @@ localStorage.setItem('gemini_prompt_questions', document.getElementById('geminiP
 localStorage.setItem('max_pages', document.getElementById('maxPages').value.trim());
 localStorage.setItem('slow_mode', state.slowMode.toString());
 
-localStorage.setItem('gigachat_authKey', document.getElementById('gigachatAuthKey').value.trim());
-localStorage.setItem('gigachat_scope', document.getElementById('gigachatScope').value);
+localStorage.setItem('gigaEndpoint', field('gigaEndpoint'));
 localStorage.setItem('gigachat_model', document.getElementById('gigachatModel').value);
-localStorage.setItem('gigachat_corsProxy', document.getElementById('gigachatCorsProxy').value.trim());
 localStorage.setItem('ai_provider', state.aiProvider);
 
 showToast('Настройки сохранены', 'success');
@@ -983,9 +1084,7 @@ document.getElementById('geminiProviderCard').classList.toggle('provider-inactiv
 document.getElementById('gigachatProviderCard').classList.toggle('provider-inactive', provider !== 'gigachat');
 if (persist) {
 showToast(`Активный провайдер AI: ${provider === 'gigachat' ? 'Sber GigaChat' : 'Google Gemini'}`, 'info');
-if (provider === 'gigachat' && document.getElementById('gigachatAuthKey').value.trim()) {
-checkGigaChatBalance();
-}
+updateStats();
 }
 }
 
@@ -1064,7 +1163,32 @@ document.getElementById('progressDetail').textContent = d;
 }
 function hideProgress() { document.getElementById('progressContainer').classList.add('hidden'); }
 
+function syncWorkspace() {
+    const reviews = state.currentTab === 'reviews', questions = state.currentTab === 'questions';
+    for (const id of ['toolbar','exchange']) document.getElementById(id).classList.toggle('hidden', !reviews && !questions);
+    for (const [tab,active,rows,button] of [
+        ['Reviews', reviews, state.reviews, 'btnFetch'],
+        ['Questions', questions, state.questions, 'btnFetchQuestions']
+    ]) {
+        const requested = tab==='Reviews' ? !!sourceKey : !!questionListKey;
+        const filled = requested || rows.length > 0;
+        document.getElementById('tabBtn'+tab).setAttribute('aria-pressed',String(active));
+        document.getElementById((tab==='Reviews'?'reviewFilters':'questionFilters')).classList.toggle('hidden',!active);
+        const start = document.getElementById('start'+tab), reload = document.getElementById('reload'+tab);
+        start.classList.toggle('hidden',filled);
+        reload.classList.toggle('hidden',!active || !filled);
+        const btn = document.getElementById(button), target = filled ? reload : start;
+        if (btn.parentNode !== target) {
+            if (filled) reload.appendChild(btn);
+            else start.insertBefore(btn,start.lastElementChild);
+        }
+    }
+}
+
 function updateStats() {
+syncWorkspace();
+document.getElementById('btnLoadMoreQuestions').classList.toggle('hidden',
+    !state.hasNextQuestionPage || !state.lastQuestionId || questionListKey !== questionSourceKey());
 const changed = sourceKey && sourceKey !== source().key;
 document.getElementById('btnLoadMore').classList.toggle('hidden', !state.hasNextPage || !!changed);
 let loaded, selected, inTable;
@@ -1086,7 +1210,7 @@ document.getElementById('btnExport').disabled = inTable === 0;
 document.getElementById('btnImport').disabled = inTable === 0;
 document.getElementById('btnSend').disabled = selected === 0;
 const activeProviderKey = state.aiProvider === 'gigachat' ? 'gigachat_authKey' : 'gemini_apiKey';
-document.getElementById('btnAI').disabled = selected === 0 || !localStorage.getItem(activeProviderKey);
+document.getElementById('btnAI').disabled = selected === 0 || (state.aiProvider === 'gigachat' ? !field('gigachatAuthKey') : !localStorage.getItem(activeProviderKey));
 // Removed dependency on btnSaveCurrentAsTemplate as it was removed from UI
 }
 
@@ -1415,9 +1539,37 @@ async function productFor(sku) {
 }
 
 
-async function fetchProductDescriptions(skus) {
-    await ensureCards(skus);
-    applyQuestionFilters();
+let questionCardVersion = 0;
+let questionListLoading = false;
+let questionListKey = '';
+function questionSourceKey() {
+    return JSON.stringify([field('ozonClientId'), field('filterQuestionStatus'), field('sortQuestionDate')]);
+}
+
+async function loadQuestionCards(candidates, needsLookup, version) {
+    const client = field('ozonClientId');
+    const active = () => version === questionCardVersion && client === field('ozonClientId');
+    const keys = [...new Set(candidates.filter(q => q.sku).map(q => String(q.sku)))]
+        .filter(key => !state.productDescriptions[key]);
+    if (!keys.length) return;
+    try {
+        for (let i = 0; i < keys.length; i += 50) {
+            if (!active()) return;
+            await ensureCards(keys.slice(i, i + 50));
+            if (!active()) return;
+            if (i + 50 < keys.length) await sleep(300);
+        }
+        if (keys.some(key => !state.productDescriptions[key])) {
+            showToast('Ozon вернул не все карточки. Для повтора нажмите «Применить».', 'error');
+        }
+    } catch (e) {
+        if (!active()) return;
+        addLog('error', 'Загрузка карточек для вопросов', e.message);
+        showToast('Часть карточек не загружена. Для повтора нажмите «Применить».', 'error');
+    } finally {
+        // Re-evaluate name/offer filters once, without automatically retrying missing SKUs.
+        if (active() && needsLookup) applyQuestionFilters(false);
+    }
 }
 
 let mediaVersion = 0, mediaQueue = Promise.resolve();
@@ -1698,12 +1850,22 @@ showToast('Укажите Client-ID и API-Key в настройках', 'error'
 return;
 }
 
+if (questionListLoading) return;
+const key = questionSourceKey();
+if (append && (key !== questionListKey || !state.hasNextQuestionPage || !state.lastQuestionId)) {
+    return showToast('Для новой выборки нажмите «Загрузить вопросы».', 'info');
+}
+questionListLoading = true;
+document.getElementById('btnFetchQuestions').disabled=true;
+++questionCardVersion;
+questionListKey = key;
 document.getElementById('tableLoadingQuestions').classList.remove('hidden');
 document.getElementById('errorBannerQuestions').classList.add('hidden');
 
 if (!append) {
 state.questions = [];
 state.lastQuestionId = null;
+state.hasNextQuestionPage = false;
 state.selectedQuestionIds.clear();
 }
 
@@ -1776,21 +1938,19 @@ await sleep(500);
 if (!data.has_next) break;
 }
 
-applyQuestionFilters();
 showToast(`Загружено ${state.questions.length} вопросов`, 'success');
 addLog('info', 'Загрузка вопросов завершена', { total: state.questions.length });
-
-const skus = state.questions.map(q => q.sku);
-fetchProductDescriptions(skus).catch(e => addLog('error', 'Ошибка загрузки описаний', e.message));
 
 } catch (e) {
 addLog('error', 'Ошибка загрузки вопросов', e.message);
 showToast(`Ошибка: ${e.message}`, 'error');
-applyQuestionFilters();
 } finally {
 hideProgress();
+questionListLoading = false;
+document.getElementById('btnFetchQuestions').disabled=false;
+applyQuestionFilters();
 document.getElementById('tableLoadingQuestions').classList.add('hidden');
-document.getElementById('btnLoadMoreQuestions').classList.toggle('hidden', !state.hasNextQuestionPage);
+
 updateStats();
 }
 }
@@ -1854,15 +2014,27 @@ updateStats();
 }
 }
 
+function toggleReviewDate() {
+    const button = document.getElementById('sortDate');
+    const asc = button.value !== 'asc';
+    button.value = asc ? 'asc' : 'desc';
+    document.getElementById('reviewDateHead').setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+    document.getElementById('reviewDateArrow').textContent = asc ? '↑' : '↓';
+    button.title = asc ? 'Сначала старые. Нажмите, чтобы показать новые' : 'Сначала новые. Нажмите, чтобы показать старые';
+    applyFilters();
+}
+
 function applyFilters() {
 applyFiltersSafe();
 }
 
-function applyQuestionFilters() {
+function applyQuestionFilters(loadCards = true) {
+const version = ++questionCardVersion;
 try {
-const skuSearch = document.getElementById('searchQuestionSku')?.value?.trim().toLowerCase() || '';
-const offerIdSearch = document.getElementById('searchQuestionOfferId')?.value?.trim().toLowerCase() || '';
-const nameSearch = document.getElementById('searchQuestionName')?.value?.trim().toLowerCase() || '';
+const query = field('searchQuestionSku').toLowerCase();
+const byOffer = /^арт:\s*/.test(query);
+const skuSearch = /^\d+$/.test(query) ? query : '';
+const textSearch = skuSearch ? '' : query.replace(/^арт:\s*/, '');
 const dateSort = document.getElementById('sortQuestionDate')?.value || 'desc';
 const statusFilter = document.getElementById('filterQuestionStatus')?.value || 'ALL';
 
@@ -1874,18 +2046,14 @@ filtered = filtered.filter(q => q.status === statusFilter);
 
 if (skuSearch) filtered = filtered.filter(q => String(q.sku).toLowerCase().includes(skuSearch));
 
-if (offerIdSearch) {
-filtered = filtered.filter(q => {
-const prod = state.productDescriptions[String(q.sku)];
-return prod && prod.offer_id && String(prod.offer_id).toLowerCase().includes(offerIdSearch);
-});
-}
-
-if (nameSearch) {
-filtered = filtered.filter(q => {
-const prod = state.productDescriptions[String(q.sku)];
-return prod && prod.name && prod.name.toLowerCase().includes(nameSearch);
-});
+// Status and SKU are known before product attributes. Name and offer ID require a card.
+const candidates = filtered;
+if (textSearch) {
+    filtered = filtered.filter(q => {
+        const prod = state.productDescriptions[String(q.sku)];
+        return String(prod?.offer_id ?? '').toLowerCase().includes(textSearch) ||
+            (!byOffer && String(prod?.name ?? '').toLowerCase().includes(textSearch));
+    });
 }
 
 filtered.sort((a, b) => {
@@ -1897,9 +2065,12 @@ return dateSort === 'asc' ? dateA - dateB : dateB - dateA;
 state.filteredQuestions = filtered;
 renderQuestionsTable();
 updateStats();
+if (loadCards && !questionListLoading) {
+    loadQuestionCards(candidates, !!textSearch, version);
+}
 } catch (e) {
 addLog('error', 'Ошибка фильтрации вопросов', e.message);
-state.filteredQuestions = [...state.questions];
+state.filteredQuestions = [];
 renderQuestionsTable();
 updateStats();
 }
@@ -1921,12 +2092,14 @@ async function showDescription(btn) {
 
 function refreshProductCells(keys) {
     const changed = new Set(keys);
-    for (const row of document.getElementById('reviewsBody').rows) {
-        const sku = row.dataset.sku;
-        if (!changed.has(sku)) continue;
-        const {photoHtml, prodHtml} = productCells({sku});
-        row.cells[4].innerHTML = photoHtml;
-        row.cells[5].innerHTML = prodHtml;
+    for (const [body, photoIndex] of [['reviewsBody', 4], ['questionsBody', 3]]) {
+        for (const row of document.getElementById(body).rows) {
+            const sku = row.dataset.sku;
+            if (!changed.has(sku)) continue;
+            const {photoHtml, prodHtml} = productCells({sku});
+            row.cells[photoIndex].innerHTML = photoHtml;
+            row.cells[photoIndex + 1].innerHTML = prodHtml;
+        }
     }
 }
 
@@ -1951,6 +2124,7 @@ return {photoHtml, prodHtml};
 }
 function renderReviewsTable() {
 const tbody = document.getElementById('reviewsBody');
+if (!state.reviews.length && !sourceKey) { tbody.innerHTML=''; return; }
 if (state.filteredReviews.length === 0) {
 tbody.innerHTML = '<tr><td colspan="10" class="text-center text-slate-500 py-8">Нет отзывов по заданным фильтрам</td></tr>';
 return;
@@ -2003,6 +2177,7 @@ tbody.appendChild(fragment);
 
 function renderQuestionsTable() {
 const tbody = document.getElementById('questionsBody');
+if (!state.questions.length && !questionListKey) { tbody.innerHTML=''; return; }
 if (state.filteredQuestions.length === 0) {
 tbody.innerHTML = '<tr><td colspan="9" class="text-center text-slate-500 py-8">Нет вопросов по заданным фильтрам</td></tr>';
 return;
@@ -2022,22 +2197,7 @@ if (q.status === 'VIEWED') { statusBadgeClass = 'badge-viewed'; statusText = 'П
 else if (q.status === 'PROCESSED') { statusBadgeClass = 'badge-processed'; statusText = 'Обработан'; }
 else if (q.status === 'UNPROCESSED') { statusBadgeClass = 'badge-unprocessed'; statusText = 'Не обработан'; }
 
-const prod = state.productDescriptions[String(q.sku)];
-let photoHtml = '';
-if (prod && prod.primary_image) {
-photoHtml = `<div class="product-photo-cell"><img src="${escapeHtml(prod.primary_image)}" class="product-photo-img" alt="Product" loading="lazy"></div>`;
-} else {
-photoHtml = `<div class="product-photo-cell"><div class="product-photo-placeholder"><i class="ph ph-image"></i></div></div>`;
-}
-
-const prodHtml = prod ? `
-<div class="product-info-cell">
-<div class="product-name">${escapeHtml(prod.name)}</div>
-${prod.description ? `<div class="product-desc">${escapeHtml(prod.description)}</div>` : prod.offer_id ? '<button class="text-xs text-blue-500" onclick="showDescription(this)">Описание</button>' : ''}
-<div class="product-sku">Ozon ID: ${q.sku}${prod.offer_id ? ` | Артикул: ${escapeHtml(prod.offer_id)}` : ''}</div>
-</div>
-` : `<div class="product-sku">Ozon ID: ${q.sku}</div>`;
-
+const {photoHtml, prodHtml} = productCells(q);
 const linkHtml = q.question_link ? `<a href="${escapeHtml(q.question_link)}" target="_blank" rel="noopener noreferrer" class="question-link">Ссылка на вопрос</a>` : '';
 
 tr.innerHTML = `
@@ -2050,7 +2210,7 @@ tr.innerHTML = `
 <td><span class="status-badge ${statusBadgeClass}">${statusText}</span></td>
 <td><div class="review-text text-slate-700">${q.text ? escapeHtml(q.text) : '<span class="text-slate-500 italic">Без текста</span>'}</div><div class="answers-count">Ответов: ${q.answers_count}</div></td>
 <td>
-<textarea class="${taClass}" data-id="${q.id}" placeholder="Введите ответ на вопрос..." onchange="updateQuestionResponse('${q.id}', this.value)">${escapeHtml(q.response || '')}</textarea>
+<textarea class="${taClass}" data-id="${q.id}" placeholder="Введите ответ на вопрос..." oninput="updateQuestionResponse('${q.id}', this.value)">${escapeHtml(q.response || '')}</textarea>
 <div class="action-btns">
 <button class="action-btn ai" onclick="generateForQuestion('${q.id}')" title="Сгенерировать ответ AI"><i class="ph ph-sparkle"></i> AI</button>
 <button class="action-btn template" onclick="showTemplateSelectForItem('${q.id}')" title="Выбрать шаблон"><i class="ph ph-files"></i> Шаблон</button>
@@ -2132,115 +2292,13 @@ this.lastRequestTime = Date.now();
 }
 };
 
-// ---- Sber GigaChat integration ----
-// GigaChat uses OAuth2 client-credentials: a Base64 "Authorization key" (from
-// the GigaChat personal cabinet) is exchanged for a short-lived Access token
-// (30 min) at a DIFFERENT host than the actual API, so it needs its own URL
-// builders and its own CORS proxy field.
-
-// Encodes Client ID:Client Secret into the same Base64 "Authorization key"
-// format as the ready-made one from the GigaChat personal cabinet — a
-// convenience for people who only have the raw pair. Client ID/Secret are
-// plain ASCII (UUID-style) per Sber's docs, so plain btoa() is sufficient.
-function buildGigaChatAuthKey() {
-const clientId = document.getElementById('gigachatClientId').value.trim();
-const clientSecret = document.getElementById('gigachatClientSecret').value.trim();
-if (!clientId || !clientSecret) { showToast('Заполните Client ID и Client Secret', 'error'); return; }
-try {
-const key = btoa(`${clientId}:${clientSecret}`);
-document.getElementById('gigachatAuthKey').value = key;
-showToast('Ключ авторизации собран и подставлен выше', 'success');
-} catch (e) {
-showToast('Не удалось закодировать: ' + e.message, 'error');
-}
-}
-
-function uuidv4() {
-if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
-return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
-const r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
-return v.toString(16);
-});
-}
-
-function getGigaChatAuthUrl() {
-return buildProxiedUrl('https://ngw.devices.sberbank.ru:9443/api/v2/oauth', document.getElementById('gigachatCorsProxy').value);
-}
-function getGigaChatApiUrl(path) {
-return buildProxiedUrl(`https://api.giga.chat${path}`, document.getElementById('gigachatCorsProxy').value);
-}
-
-// The Access token is cached in memory only (not localStorage — it's
-// short-lived and there's no benefit to persisting it across reloads) and
-// transparently refreshed a little before it actually expires.
-async function fetchGigaChatToken(authKey, scope, url) {
-return fetch(url, {
-method: 'POST',
-headers: {
-'Content-Type': 'application/x-www-form-urlencoded',
-'Accept': 'application/json',
-'RqUID': uuidv4(),
-'Authorization': `Basic ${authKey}`
-},
-body: 'scope=' + encodeURIComponent(scope || 'GIGACHAT_API_PERS')
-});
-}
-
-async function ensureGigaChatToken(authKey, scope) {
-const now = Date.now();
-if (state.gigachatAccessToken && now < state.gigachatTokenExpiresAt - 10000) {
-return state.gigachatAccessToken;
-}
-if (!authKey) throw new Error('Введите ключ авторизации GigaChat в Настройках');
-
-const directUrl = 'https://ngw.devices.sberbank.ru:9443/api/v2/oauth';
-const proxiedUrl = getGigaChatAuthUrl();
-const usingProxy = proxiedUrl !== directUrl;
-
-let res, networkError, usedDirectFallback = false;
-addLog('request', 'Получение токена GigaChat', { scope, url: proxiedUrl });
-try {
-res = await fetchGigaChatToken(authKey, scope, proxiedUrl);
-} catch (e) {
-networkError = e;
-}
-
-// If the proxy attempt failed outright (network error or a Cloudflare-style
-// edge error 520-529), try once more hitting Sberbank directly — this
-// either works outright (no proxy needed) or fails the same way, telling
-// us the proxy wasn't the issue.
-const proxyFailed = networkError || (res && res.status >= 520 && res.status <= 529);
-if (usingProxy && proxyFailed) {
-const reason = res ? `HTTP ${res.status}` : networkError.message;
-addLog('info', `Прокси не смог подключиться к GigaChat (${reason}). Пробую напрямую, без прокси...`);
-try {
-res = await fetchGigaChatToken(authKey, scope, directUrl);
-networkError = null;
-usedDirectFallback = true;
-addLog('info', 'Прямое подключение к GigaChat сработало — прокси не потребовался.');
-} catch (e2) {
-addLog('error', 'Прямое подключение тоже не удалось', e2.message);
-throw new Error(`Не удалось получить токен GigaChat ни через прокси (${reason}), ни напрямую (${e2.message}).`);
-}
-}
-
-if (networkError) {
-addLog('error', 'Сетевая ошибка при получении токена GigaChat', networkError.message);
-throw new Error('Сетевая ошибка при получении токена GigaChat: ' + networkError.message);
-}
-if (!res.ok) {
-const errText = await res.text().catch(() => '');
-addLog('error', 'Ошибка получения токена GigaChat', { status: res.status, body: errText, server: res.headers.get('server') });
-if (res.status >= 520 && res.status <= 529) {
-throw new Error(`Прокси не смог подключиться к серверу GigaChat (HTTP ${res.status}).`);
-}
-throw new Error(`Не удалось получить токен GigaChat (HTTP ${res.status})`);
-}
-const data = await res.json();
-state.gigachatAccessToken = data.access_token;
-state.gigachatTokenExpiresAt = data.expires_at;
-addLog('response', 'Токен GigaChat получен', { via: usedDirectFallback ? 'напрямую (без прокси)' : (usingProxy ? 'через прокси' : 'напрямую'), expires_at: new Date(data.expires_at).toLocaleTimeString('ru-RU') });
-return state.gigachatAccessToken;
+function gigaRequest(path, password, payload) {
+    const endpoint = field('gigaEndpoint');
+    if (!/^https:\/\/functions\.yandexcloud\.net\/[a-zA-Z0-9_-]+$/.test(endpoint))
+        throw Error('Укажите URL функции без параметров и завершающего слеша');
+    if (!password) throw Error('Введите пароль функции');
+    return fetch(endpoint, {method:'POST', redirect:'error', credentials:'omit',
+        headers:{'Content-Type':'application/json'},body:JSON.stringify({path,password,payload})});
 }
 
 // GigaChat's docs (unlike Gemini's) don't publish an explicit chat/completions
@@ -2279,9 +2337,9 @@ this.lastRequestTime = Date.now();
 };
 
 async function callGigaChatGenerate(authKey, scope, model, maxTokens, prompt, logLabel, logMeta) {
-const token = await ensureGigaChatToken(authKey, scope);
+
 await gigachatRateLimiter.acquire();
-const url = getGigaChatApiUrl('/v1/chat/completions');
+const url = ('/v1/chat/completions');
 const requestBody = {
 model: model || 'GigaChat',
 messages: [{ role: 'user', content: prompt }],
@@ -2292,11 +2350,7 @@ repetition_penalty: 1
 addLog('request', logLabel, logMeta);
 let response;
 try {
-response = await fetch(url, {
-method: 'POST',
-headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'Authorization': `Bearer ${token}` },
-body: JSON.stringify(requestBody)
-});
+response = await gigaRequest(url, authKey, requestBody);
 } catch (e) {
 addLog('error', 'Сетевая ошибка GigaChat', e.message);
 throw new Error('Сетевая ошибка: ' + e.message);
@@ -2308,7 +2362,8 @@ throw new Error(err.message || `Ошибка API GigaChat (HTTP ${response.statu
 }
 const data = await response.json();
 let fullText = data.choices?.[0]?.message?.content || '';
-fullText = fullText.trim() || 'Не удалось сгенерировать';
+fullText = fullText.trim();
+if (!fullText) throw Error('GigaChat вернул пустой ответ. Проверьте лимит токенов и модель.');
 addLog('response', 'Ответ от GigaChat', { response: fullText, usage: data.usage });
 
 // The freemium token budget is per-model and only authoritatively known via
@@ -2338,21 +2393,15 @@ async function checkGigaChatBalance() {
 const authKey = document.getElementById('gigachatAuthKey').value.trim();
 const scope = document.getElementById('gigachatScope').value;
 const display = document.getElementById('gigachatBalanceDisplay');
-if (!authKey) { showToast('Введите ключ авторизации GigaChat', 'error'); return; }
+if (!authKey) { showToast('Введите пароль функции', 'error'); return; }
 try {
-const token = await ensureGigaChatToken(authKey, scope);
-const url = getGigaChatApiUrl('/v1/balance');
+
+const url = ('/v1/balance');
 addLog('request', 'Запрос остатка токенов GigaChat', { url });
-const response = await fetch(url, { headers: { 'Accept': 'application/json', 'Authorization': `Bearer ${token}` } });
-if (response.status === 403) {
-display.textContent = 'Остаток недоступен (403) — обычно означает pay-as-you-go тариф (CORP) без пакета токенов, а не Freemium/PERS.';
-display.dataset.hasRealBalance = 'false';
-addLog('info', 'GigaChat: /v1/balance вернул 403 (pay-as-you-go без пакета)');
-return;
-}
+const response = await gigaRequest(url, authKey);
 const data = await response.json();
 if (!response.ok) throw new Error(data.message || `HTTP ${response.status}`);
-const list = Array.isArray(data) ? data : (data.data || []);
+const list = Array.isArray(data) ? data : (data.balance || data.data || []);
 if (list.length === 0) { display.textContent = 'Ответ получен, но список пуст.'; return; }
 display.innerHTML = list.map(item => `<span class="inline-block mr-3">${escapeHtml(item.usage)}: <b>${Number(item.value).toLocaleString('ru-RU')}</b> ток.</span>`).join('');
 display.dataset.hasRealBalance = 'true';
@@ -2427,7 +2476,7 @@ return fullText;
 
 function getActiveProviderConfigFromStorage() {
 if (state.aiProvider === 'gigachat') {
-return { provider: 'gigachat', authKey: localStorage.getItem('gigachat_authKey'), scope: localStorage.getItem('gigachat_scope') || 'GIGACHAT_API_PERS', model: localStorage.getItem('gigachat_model') || 'GigaChat' };
+return { provider: 'gigachat', authKey: field('gigachatAuthKey'), scope: localStorage.getItem('gigachat_scope') || 'GIGACHAT_API_PERS', model: document.getElementById('gigachatModel').value };
 }
 return { provider: 'gemini', apiKey: localStorage.getItem('gemini_apiKey'), model: localStorage.getItem('gemini_model') || 'gemini-1.5-flash-latest' };
 }
@@ -2452,7 +2501,7 @@ return callGeminiGenerate(cfg.apiKey, cfg.model, maxTokens, prompt, logLabel, lo
 
 async function generateForReview(reviewId) {
 const cfg = getActiveProviderConfigFromStorage();
-if (!providerHasCredentials(cfg)) { showToast(cfg.provider === 'gigachat' ? 'Введите ключ авторизации GigaChat' : 'Введите Gemini API Key', 'error'); return; }
+if (!providerHasCredentials(cfg)) { showToast(cfg.provider === 'gigachat' ? 'Введите пароль функции' : 'Введите Gemini API Key', 'error'); return; }
 const review = state.reviews.find(r => r.id === reviewId);
 if (!review) return;
 
@@ -2485,7 +2534,7 @@ showToast(`Ошибка: ${e.message}`, 'error');
 
 async function generateForQuestion(questionId) {
 const cfg = getActiveProviderConfigFromStorage();
-if (!providerHasCredentials(cfg)) { showToast(cfg.provider === 'gigachat' ? 'Введите ключ авторизации GigaChat' : 'Введите Gemini API Key', 'error'); return; }
+if (!providerHasCredentials(cfg)) { showToast(cfg.provider === 'gigachat' ? 'Введите пароль функции' : 'Введите Gemini API Key', 'error'); return; }
 const question = state.questions.find(q => q.id === questionId);
 if (!question) return;
 
@@ -3008,7 +3057,7 @@ document.addEventListener('mousemove', onMove); document.addEventListener('mouse
 
 function generateWithAI() {
 const cfg = getActiveProviderConfigFromDOM();
-if (!providerHasCredentials(cfg)) { showToast(cfg.provider === 'gigachat' ? 'Введите ключ авторизации GigaChat в Настройках' : 'Введите Gemini API Key в Настройках', 'error'); return; }
+if (!providerHasCredentials(cfg)) { showToast(cfg.provider === 'gigachat' ? 'Введите пароль функции в Настройках' : 'Введите Gemini API Key в Настройках', 'error'); return; }
 
 if (state.isGenerating) { showToast('Генерация уже выполняется — дождитесь завершения или нажмите «Отмена»', 'info'); return; }
 
@@ -3235,26 +3284,25 @@ async function testGigaChatConnection() {
 const authKey = document.getElementById('gigachatAuthKey').value.trim();
 const scope = document.getElementById('gigachatScope').value;
 const model = document.getElementById('gigachatModel').value || 'GigaChat';
-if (!authKey) return showToast('Введите ключ авторизации GigaChat', 'error');
+if (!authKey) return showToast('Введите пароль функции', 'error');
 try {
-addLog('request', 'Тест подключения к GigaChat', { model, scope });
+document.getElementById('gigaResult').textContent = 'Проверяем генерацию…';
 const result = await callGigaChatGenerate(authKey, scope, model, 30, 'Привет! Ответь одним словом.', 'Тест подключения к GigaChat', { model });
-showToast(`GigaChat подключен! Ответ: ${result}`, 'success');
-checkGigaChatBalance();
+document.getElementById('gigaResult').textContent = 'Генерация OK · ' + model + ' · ' + result;
 } catch (err) {
-showToast(`Ошибка: ${err.message}`, 'error');
+document.getElementById('gigaResult').textContent = err.message;
 }
 }
 
 async function updateGigaChatModels() {
 const authKey = document.getElementById('gigachatAuthKey').value.trim();
 const scope = document.getElementById('gigachatScope').value;
-if (!authKey) { showToast('Введите ключ авторизации GigaChat', 'error'); return; }
+if (!authKey) { showToast('Введите пароль функции', 'error'); return; }
 try {
-const token = await ensureGigaChatToken(authKey, scope);
-const url = getGigaChatApiUrl('/v1/models');
+
+const url = ('/v1/models');
 addLog('request', 'Запрос списка моделей GigaChat', { url });
-const response = await fetch(url, { headers: { 'Accept': 'application/json', 'Authorization': `Bearer ${token}` } });
+const response = await gigaRequest(url, authKey);
 const data = await response.json();
 if (!response.ok) throw new Error(data.message || `HTTP ${response.status}`);
 if (data.data) {
@@ -3265,7 +3313,7 @@ data.data.forEach(m => {
 const option = document.createElement('option');
 option.value = m.id;
 option.textContent = m.id;
-if (m.id === current || (!current && m.id === 'GigaChat')) option.selected = true;
+if (m.id === current) option.selected = true;
 select.appendChild(option);
 });
 showToast(`Найдено моделей: ${data.data.length}`, 'success');
